@@ -1,0 +1,2071 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Let's Work with Ghanshyam — AI Video Ad Creator &amp; Creative Content Specialist</title>
+  <meta name="description" content="Personal portfolio of Ghanshyam, an AI Video Ad Creator and Creative Content Specialist crafting engaging UGC ads, AI-powered video commercials, and product advertisements." />
+  <meta name="author" content="Ghanshyam" />
+  <meta property="og:title" content="Let's Work with Ghanshyam — AI Video Ad Creator" />
+  <meta property="og:description" content="Creative Video Ads. Smarter Storytelling. Better Brand Experiences." />
+  <meta property="og:type" content="website" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            canvas: '#FAFAF8',
+            ink: '#171717',
+            muted: '#777777',
+            borderline: '#E8E7E3',
+            accent: {
+              DEFAULT: '#1F4D3A',
+              hover: '#163A2B',
+              soft: '#ECF3EF',
+              ring: '#2D6A4F'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            display: ['Manrope', 'Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif']
+          },
+          boxShadow: {
+            'subtle': '0 1px 2px rgba(23, 23, 23, 0.04), 0 8px 24px rgba(23, 23, 23, 0.04)',
+            'elevated': '0 4px 12px rgba(23, 23, 23, 0.05), 0 20px 44px rgba(23, 23, 23, 0.08)'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      color-scheme: light;
+    }
+
+    body {
+      background-color: #FAFAF8;
+      color: #171717;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Manrope', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      letter-spacing: -0.025em;
+    }
+
+    /* Subtle reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Availability pulse */
+    @keyframes softPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(1.25); }
+    }
+    .status-dot {
+      animation: softPulse 2.4s ease-in-out infinite;
+    }
+
+    /* Modal transitions */
+    .modal-backdrop {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+    }
+    .modal-backdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .modal-panel {
+      transform: translateY(10px) scale(0.985);
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .modal-backdrop.is-open .modal-panel {
+      transform: translateY(0) scale(1);
+    }
+
+    /* Consistent 16:9 aspect ratio helper */
+    .aspect-video-clean {
+      aspect-ratio: 16 / 9;
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FAFAF8;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #D6D5D0;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #B8B7B0;
+    }
+  </style>
+</head>
+<body class="bg-canvas text-ink selection:bg-accent-soft selection:text-accent overflow-x-hidden">
+
+  <!-- ==================== STICKY NAVIGATION BAR ==================== -->
+  <header id="site-header" class="sticky top-0 z-40 bg-canvas/85 backdrop-blur-md border-b border-transparent transition-colors duration-200">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 sm:h-[72px] flex items-center justify-between gap-4">
+      <a href="#home" class="font-display font-bold text-xs sm:text-[13px] tracking-[0.14em] uppercase text-ink hover:text-accent transition-colors whitespace-nowrap">
+        LET'S WORK WITH GHANSHYAM
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav aria-label="Primary" class="hidden md:flex items-center gap-7 lg:gap-8">
+        <a href="#home" class="nav-link text-sm font-medium text-muted hover:text-ink transition-colors">Home</a>
+        <a href="#about" class="nav-link text-sm font-medium text-muted hover:text-ink transition-colors">About</a>
+        <a href="#services" class="nav-link text-sm font-medium text-muted hover:text-ink transition-colors">Services</a>
+        <a href="#portfolio" class="nav-link text-sm font-medium text-muted hover:text-ink transition-colors">Portfolio</a>
+        <a href="#contact" class="nav-link text-sm font-medium text-muted hover:text-ink transition-colors">Contact</a>
+        <a href="#booking" class="inline-flex items-center justify-center px-4 py-2.5 rounded-full bg-ink text-white text-sm font-medium hover:bg-accent transition-colors duration-200 whitespace-nowrap">
+          Book a Meeting
+        </a>
+      </nav>
+
+      <!-- Mobile Menu Button -->
+      <button
+        id="mobile-menu-btn"
+        type="button"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border border-borderline bg-white text-ink hover:border-ink/30 transition-colors"
+      >
+        <i data-lucide="menu" id="mobile-menu-icon-open" class="w-5 h-5"></i>
+        <i data-lucide="x" id="mobile-menu-icon-close" class="w-5 h-5 hidden"></i>
+      </button>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="md:hidden hidden border-t border-borderline bg-canvas/98 backdrop-blur-md">
+      <nav aria-label="Mobile" class="max-w-6xl mx-auto px-5 py-5 flex flex-col gap-1">
+        <a href="#home" class="mobile-nav-link px-3 py-2.5 rounded-xl text-base font-medium text-ink hover:bg-white transition-colors">Home</a>
+        <a href="#about" class="mobile-nav-link px-3 py-2.5 rounded-xl text-base font-medium text-ink hover:bg-white transition-colors">About</a>
+        <a href="#services" class="mobile-nav-link px-3 py-2.5 rounded-xl text-base font-medium text-ink hover:bg-white transition-colors">Services</a>
+        <a href="#portfolio" class="mobile-nav-link px-3 py-2.5 rounded-xl text-base font-medium text-ink hover:bg-white transition-colors">Portfolio</a>
+        <a href="#contact" class="mobile-nav-link px-3 py-2.5 rounded-xl text-base font-medium text-ink hover:bg-white transition-colors">Contact</a>
+        <div class="pt-3 mt-2 border-t border-borderline">
+          <a href="#booking" class="mobile-nav-link w-full inline-flex items-center justify-center px-5 py-3 rounded-full bg-ink text-white text-sm font-medium hover:bg-accent transition-colors">
+            Book a Meeting
+          </a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== 1. HERO SECTION ==================== -->
+    <section id="home" class="pt-12 pb-20 sm:pt-20 sm:pb-28 lg:pt-24 lg:pb-32">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-12 items-center">
+          <!-- Left Copy Column -->
+          <div class="lg:col-span-6 space-y-6">
+            <!-- Availability Label -->
+            <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white border border-borderline shadow-subtle">
+              <span class="w-2 h-2 rounded-full bg-accent status-dot"></span>
+              <span class="text-xs font-medium text-ink tracking-wide">Available for New Projects</span>
+            </div>
+
+            <!-- Small Intro -->
+            <p class="text-xs sm:text-sm font-semibold tracking-[0.16em] uppercase text-muted pt-1">
+              HEY, I'M GHANSHYAM.
+            </p>
+
+            <!-- Main Headline -->
+            <h1 class="font-display font-bold text-4xl sm:text-5xl lg:text-[3.35rem] leading-[1.08] tracking-tight text-ink">
+              Let's Create Videos<br />
+              That <span class="text-accent">Make Brands Stand Out.</span>
+            </h1>
+
+            <!-- Supporting Description -->
+            <p class="text-base sm:text-lg text-muted leading-relaxed max-w-xl">
+              I create engaging UGC ads, AI-powered video commercials and creative product advertisements that help brands bring their ideas to life.
+            </p>
+
+            <!-- Hero CTAs -->
+            <div class="flex flex-wrap items-center gap-3.5 pt-2">
+              <a href="#contact" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-ink text-white text-sm font-medium hover:bg-accent transition-colors duration-200 shadow-subtle">
+                <span>Let's Work Together</span>
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </a>
+              <a href="#portfolio" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-white text-ink text-sm font-medium border border-borderline hover:border-ink/40 transition-colors duration-200">
+                <i data-lucide="play" class="w-4 h-4 fill-ink"></i>
+                <span>Explore My Work</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Creative Video Showcase -->
+          <div class="lg:col-span-6">
+            <div class="space-y-3.5">
+              <!-- Prominent Featured Video Preview -->
+              <button
+                type="button"
+                id="hero-featured-trigger"
+                class="group relative block w-full text-left rounded-2xl overflow-hidden bg-white border border-borderline shadow-elevated focus:outline-none focus:ring-2 focus:ring-accent"
+                aria-label="Preview featured creative video"
+              >
+                <div class="relative aspect-video-clean overflow-hidden bg-neutral-100">
+                  <img
+                    id="hero-featured-img"
+                    src="images/thumb_product_amber.jpg"
+                    alt="Featured creative product video ad preview"
+                    class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                  />
+                  <div class="absolute inset-0 bg-ink/10 group-hover:bg-ink/20 transition-colors duration-300"></div>
+
+                  <!-- Top Left Label -->
+                  <div class="absolute top-3.5 left-3.5 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/90 backdrop-blur-sm text-[11px] font-medium text-ink">
+                    <i data-lucide="film" class="w-3.5 h-3.5 text-accent"></i>
+                    <span id="hero-featured-cat">Product Commercials</span>
+                  </div>
+
+                  <!-- Center Play Button -->
+                  <div class="absolute inset-0 flex items-center justify-center">
+                    <span class="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-white/95 text-ink flex items-center justify-center shadow-elevated transition-transform duration-300 group-hover:scale-105 group-hover:bg-accent group-hover:text-white">
+                      <i data-lucide="play" class="w-5 h-5 sm:w-6 sm:h-6 fill-current ml-0.5"></i>
+                    </span>
+                  </div>
+                </div>
+
+                <div class="px-4 py-3.5 sm:px-5 sm:py-4 flex items-center justify-between gap-3 bg-white">
+                  <div class="min-w-0">
+                    <p id="hero-featured-title" class="text-sm font-semibold text-ink truncate">Product Video Ad — Featured Slot</p>
+                    <p class="text-xs text-muted mt-0.5">Click to open video player</p>
+                  </div>
+                  <span class="text-xs font-medium text-accent shrink-0 inline-flex items-center gap-1">
+                    Preview
+                    <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                  </span>
+                </div>
+              </button>
+
+              <!-- Secondary Pair of Video Preview Thumbnails -->
+              <div class="grid grid-cols-2 gap-3.5">
+                <button
+                  type="button"
+                  id="hero-sub-1"
+                  class="group relative block w-full text-left rounded-2xl overflow-hidden bg-white border border-borderline shadow-subtle hover:shadow-elevated transition-shadow focus:outline-none focus:ring-2 focus:ring-accent"
+                  aria-label="Preview AI Video Commercial"
+                >
+                  <div class="relative aspect-video-clean overflow-hidden bg-neutral-100">
+                    <img
+                      id="hero-sub-1-img"
+                      src="images/thumb_audio_commercial.jpg"
+                      alt="AI Video Commercial preview"
+                      class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+                    />
+                    <div class="absolute inset-0 bg-ink/10 group-hover:bg-ink/20 transition-colors"></div>
+                    <div class="absolute inset-0 flex items-center justify-center">
+                      <span class="w-10 h-10 rounded-full bg-white/95 text-ink flex items-center justify-center shadow-subtle transition-transform duration-200 group-hover:scale-105 group-hover:bg-accent group-hover:text-white">
+                        <i data-lucide="play" class="w-4 h-4 fill-current ml-0.5"></i>
+                      </span>
+                    </div>
+                  </div>
+                  <div class="px-3.5 py-2.5 bg-white">
+                    <p id="hero-sub-1-cat" class="text-[11px] font-medium text-accent">AI Video Ads</p>
+                    <p id="hero-sub-1-title" class="text-xs font-semibold text-ink truncate mt-0.5">AI Video Commercial</p>
+                  </div>
+                </button>
+
+                <button
+                  type="button"
+                  id="hero-sub-2"
+                  class="group relative block w-full text-left rounded-2xl overflow-hidden bg-white border border-borderline shadow-subtle hover:shadow-elevated transition-shadow focus:outline-none focus:ring-2 focus:ring-accent"
+                  aria-label="Preview UGC Video Ad"
+                >
+                  <div class="relative aspect-video-clean overflow-hidden bg-neutral-100">
+                    <img
+                      id="hero-sub-2-img"
+                      src="images/thumb_lifestyle_ai.jpg"
+                      alt="UGC Video Ad preview"
+                      class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+                    />
+                    <div class="absolute inset-0 bg-ink/10 group-hover:bg-ink/20 transition-colors"></div>
+                    <div class="absolute inset-0 flex items-center justify-center">
+                      <span class="w-10 h-10 rounded-full bg-white/95 text-ink flex items-center justify-center shadow-subtle transition-transform duration-200 group-hover:scale-105 group-hover:bg-accent group-hover:text-white">
+                        <i data-lucide="play" class="w-4 h-4 fill-current ml-0.5"></i>
+                      </span>
+                    </div>
+                  </div>
+                  <div class="px-3.5 py-2.5 bg-white">
+                    <p id="hero-sub-2-cat" class="text-[11px] font-medium text-accent">AI Influencer Videos</p>
+                    <p id="hero-sub-2-title" class="text-xs font-semibold text-ink truncate mt-0.5">AI Influencer Video</p>
+                  </div>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. ABOUT ME ==================== -->
+    <section id="about" class="py-20 sm:py-28 border-t border-borderline">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center reveal">
+          <!-- Minimal Visual Element -->
+          <div class="lg:col-span-5 order-2 lg:order-1">
+            <div class="rounded-2xl overflow-hidden bg-white border border-borderline shadow-subtle p-3">
+              <div class="aspect-video-clean rounded-xl overflow-hidden bg-neutral-100">
+                <img
+                  src="images/thumb_studio_ugc.jpg"
+                  alt="Minimalist video production workspace with cinema lens and studio light"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+              <div class="pt-4 pb-2 px-2 flex items-start justify-between gap-4">
+                <div>
+                  <p class="text-sm font-semibold text-ink">Ghanshyam</p>
+                  <p class="text-xs text-muted mt-0.5">AI Video Ad Creator &amp; Creative Content Specialist</p>
+                </div>
+                <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-accent-soft text-accent text-[11px] font-medium shrink-0">
+                  Personal Studio
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- About Copy -->
+          <div class="lg:col-span-7 order-1 lg:order-2 space-y-6">
+            <p class="text-xs font-semibold tracking-[0.16em] uppercase text-accent">About Me</p>
+            <h2 class="font-display font-bold text-3xl sm:text-4xl text-ink leading-tight">
+              Behind The Creativity.
+            </h2>
+
+            <div class="space-y-4 text-base sm:text-[17px] text-muted leading-relaxed">
+              <p class="text-ink font-medium">Hey, I'm Ghanshyam.</p>
+              <p>
+                I'm a creative video ad creator passionate about helping brands communicate their products through engaging visual storytelling.
+              </p>
+              <p>
+                I specialize in UGC-style advertisements, AI-powered video production and product-focused promotional content.
+              </p>
+              <p>
+                My approach combines creativity, storytelling and modern AI tools to create video content that captures attention and communicates a brand's message effectively.
+              </p>
+              <p class="text-ink font-medium pt-1">
+                I believe great advertising starts with a great idea.
+              </p>
+            </div>
+
+            <div class="pt-3 border-t border-borderline">
+              <p class="text-xs sm:text-sm text-muted tracking-wide">
+                Creative Video Ads. Smarter Storytelling. Better Brand Experiences.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. SERVICES ==================== -->
+    <section id="services" class="py-20 sm:py-28 border-t border-borderline bg-white/60">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <div class="max-w-2xl reveal">
+          <p class="text-xs font-semibold tracking-[0.16em] uppercase text-accent">Services</p>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl text-ink mt-3">What I Create.</h2>
+          <p class="text-base sm:text-lg text-muted mt-3">
+            Creative video solutions for modern brands.
+          </p>
+        </div>
+
+        <!-- Five Clean Service Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mt-12 reveal">
+          <!-- Service 1 -->
+          <article class="service-card group bg-white rounded-2xl p-7 border border-borderline hover:border-accent/40 hover:shadow-elevated transition-all duration-300 flex flex-col justify-between">
+            <div>
+              <div class="w-11 h-11 rounded-xl bg-accent-soft text-accent flex items-center justify-center mb-6 group-hover:bg-accent group-hover:text-white transition-colors duration-300">
+                <i data-lucide="smartphone" class="w-5 h-5"></i>
+              </div>
+              <h3 class="font-display font-semibold text-lg text-ink">UGC Video Ads</h3>
+              <p class="text-sm text-muted leading-relaxed mt-2.5">
+                Authentic creator-style advertisements designed for social media and digital campaigns.
+              </p>
+            </div>
+            <button type="button" data-service="UGC Video Ads" class="select-service-btn mt-6 inline-flex items-center gap-1.5 text-xs font-medium text-ink group-hover:text-accent transition-colors">
+              <span>Inquire about this</span>
+              <i data-lucide="arrow-right" class="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5"></i>
+            </button>
+          </article>
+
+          <!-- Service 2 -->
+          <article class="service-card group bg-white rounded-2xl p-7 border border-borderline hover:border-accent/40 hover:shadow-elevated transition-all duration-300 flex flex-col justify-between">
+            <div>
+              <div class="w-11 h-11 rounded-xl bg-accent-soft text-accent flex items-center justify-center mb-6 group-hover:bg-accent group-hover:text-white transition-colors duration-300">
+                <i data-lucide="sparkles" class="w-5 h-5"></i>
+              </div>
+              <h3 class="font-display font-semibold text-lg text-ink">AI UGC Ads</h3>
+              <p class="text-sm text-muted leading-relaxed mt-2.5">
+                AI-powered UGC-style videos for product promotions and brand storytelling.
+              </p>
+            </div>
+            <button type="button" data-service="AI UGC Ads" class="select-service-btn mt-6 inline-flex items-center gap-1.5 text-xs font-medium text-ink group-hover:text-accent transition-colors">
+              <span>Inquire about this</span>
+              <i data-lucide="arrow-right" class="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5"></i>
+            </button>
+          </article>
+
+          <!-- Service 3 -->
+          <article class="service-card group bg-white rounded-2xl p-7 border border-borderline hover:border-accent/40 hover:shadow-elevated transition-all duration-300 flex flex-col justify-between">
+            <div>
+              <div class="w-11 h-11 rounded-xl bg-accent-soft text-accent flex items-center justify-center mb-6 group-hover:bg-accent group-hover:text-white transition-colors duration-300">
+                <i data-lucide="clapperboard" class="w-5 h-5"></i>
+              </div>
+              <h3 class="font-display font-semibold text-lg text-ink">AI Video Commercials</h3>
+              <p class="text-sm text-muted leading-relaxed mt-2.5">
+                Creative promotional videos produced using modern AI video technologies.
+              </p>
+            </div>
+            <button type="button" data-service="AI Video Commercials" class="select-service-btn mt-6 inline-flex items-center gap-1.5 text-xs font-medium text-ink group-hover:text-accent transition-colors">
+              <span>Inquire about this</span>
+              <i data-lucide="arrow-right" class="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5"></i>
+            </button>
+          </article>
+
+          <!-- Service 4 -->
+          <article class="service-card group bg-white rounded-2xl p-7 border border-borderline hover:border-accent/40 hover:shadow-elevated transition-all duration-300 flex flex-col justify-between">
+            <div>
+              <div class="w-11 h-11 rounded-xl bg-accent-soft text-accent flex items-center justify-center mb-6 group-hover:bg-accent group-hover:text-white transition-colors duration-300">
+                <i data-lucide="package" class="w-5 h-5"></i>
+              </div>
+              <h3 class="font-display font-semibold text-lg text-ink">Product Video Ads</h3>
+              <p class="text-sm text-muted leading-relaxed mt-2.5">
+                Product-focused advertisements highlighting product features, benefits and unique selling points.
+              </p>
+            </div>
+            <button type="button" data-service="Product Video Ads" class="select-service-btn mt-6 inline-flex items-center gap-1.5 text-xs font-medium text-ink group-hover:text-accent transition-colors">
+              <span>Inquire about this</span>
+              <i data-lucide="arrow-right" class="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5"></i>
+            </button>
+          </article>
+
+          <!-- Service 5 -->
+          <article class="service-card group bg-white rounded-2xl p-7 border border-borderline hover:border-accent/40 hover:shadow-elevated transition-all duration-300 flex flex-col justify-between md:col-span-2 lg:col-span-2">
+            <div>
+              <div class="w-11 h-11 rounded-xl bg-accent-soft text-accent flex items-center justify-center mb-6 group-hover:bg-accent group-hover:text-white transition-colors duration-300">
+                <i data-lucide="play-square" class="w-5 h-5"></i>
+              </div>
+              <h3 class="font-display font-semibold text-lg text-ink">Social Media Video Ads</h3>
+              <p class="text-sm text-muted leading-relaxed mt-2.5 max-w-xl">
+                Engaging short-form video content for Instagram Reels, YouTube Shorts and other digital platforms.
+              </p>
+            </div>
+            <button type="button" data-service="Social Media Video Ads" class="select-service-btn mt-6 inline-flex items-center gap-1.5 text-xs font-medium text-ink group-hover:text-accent transition-colors">
+              <span>Inquire about this</span>
+              <i data-lucide="arrow-right" class="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5"></i>
+            </button>
+          </article>
+        </div>
+
+        <div class="mt-12 reveal">
+          <a href="#contact" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-ink text-white text-sm font-medium hover:bg-accent transition-colors duration-200">
+            <span>Discuss Your Project</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. FEATURED PORTFOLIO ==================== -->
+    <section id="portfolio" class="py-20 sm:py-28 border-t border-borderline">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <!-- Section Header -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 reveal">
+          <div class="max-w-2xl">
+            <p class="text-xs font-semibold tracking-[0.16em] uppercase text-accent">Portfolio</p>
+            <h2 class="font-display font-bold text-3xl sm:text-4xl text-ink mt-3">Selected Creative Work.</h2>
+            <p class="text-base sm:text-lg text-muted mt-3">
+              A glimpse into the videos and advertisements I create.
+            </p>
+          </div>
+
+          <!-- Easy Upload / Manage Button for Ghanshyam -->
+          <button
+            type="button"
+            id="open-add-video-btn"
+            class="self-start md:self-auto inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white border border-borderline text-xs font-medium text-ink hover:border-accent hover:text-accent transition-colors shadow-subtle"
+          >
+            <i data-lucide="plus" class="w-4 h-4"></i>
+            <span>Add / Replace Video</span>
+          </button>
+        </div>
+
+        <!-- Category Filter Tabs -->
+        <div id="portfolio-filters" role="tablist" aria-label="Filter portfolio videos by category" class="flex flex-wrap items-center gap-2 mt-9 reveal">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- Responsive Video Grid -->
+        <div id="portfolio-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-7 mt-8 reveal">
+          <!-- Populated dynamically from PORTFOLIO_ITEMS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. HOW WE WORK TOGETHER ==================== -->
+    <section id="process" class="py-20 sm:py-28 border-t border-borderline bg-white/60">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <div class="max-w-2xl reveal">
+          <p class="text-xs font-semibold tracking-[0.16em] uppercase text-accent">Process</p>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl text-ink mt-3">
+            Simple Process. Creative Results.
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-12 reveal">
+          <!-- Step 01 -->
+          <div class="bg-white rounded-2xl p-7 sm:p-8 border border-borderline">
+            <span class="font-display text-xs font-bold tracking-[0.18em] text-accent">01</span>
+            <h3 class="font-display font-semibold text-xl text-ink mt-4">Tell Me Your Idea</h3>
+            <p class="text-sm text-muted leading-relaxed mt-3">
+              Share your product, brand and video advertising requirements.
+            </p>
+          </div>
+
+          <!-- Step 02 -->
+          <div class="bg-white rounded-2xl p-7 sm:p-8 border border-borderline">
+            <span class="font-display text-xs font-bold tracking-[0.18em] text-accent">02</span>
+            <h3 class="font-display font-semibold text-xl text-ink mt-4">Let's Connect</h3>
+            <p class="text-sm text-muted leading-relaxed mt-3">
+              We'll discuss your vision, creative direction and project requirements.
+            </p>
+          </div>
+
+          <!-- Step 03 -->
+          <div class="bg-white rounded-2xl p-7 sm:p-8 border border-borderline">
+            <span class="font-display text-xs font-bold tracking-[0.18em] text-accent">03</span>
+            <h3 class="font-display font-semibold text-xl text-ink mt-4">Let's Create</h3>
+            <p class="text-sm text-muted leading-relaxed mt-3">
+              I'll turn your idea into engaging video advertising content.
+            </p>
+          </div>
+        </div>
+
+        <div class="mt-12 reveal">
+          <a href="#contact" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-ink text-white text-sm font-medium hover:bg-accent transition-colors duration-200">
+            <span>Start a Project</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. ONE-ON-ONE MEETING BOOKING ==================== -->
+    <section id="booking" class="py-20 sm:py-28 border-t border-borderline">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start reveal">
+          <!-- Left Info Column -->
+          <div class="lg:col-span-5 space-y-6">
+            <p class="text-xs font-semibold tracking-[0.16em] uppercase text-accent">One-on-One Booking</p>
+            <h2 class="font-display font-bold text-3xl sm:text-4xl text-ink leading-tight">
+              Let's Connect One-on-One.
+            </h2>
+            <p class="text-base text-muted leading-relaxed">
+              Have a project in mind? Want to discuss your brand's video advertising requirements? Book a one-on-one meeting and let's explore how we can work together.
+            </p>
+
+            <!-- Meeting Details Summary -->
+            <div class="space-y-3 pt-2">
+              <div class="flex items-center gap-3 text-sm text-ink">
+                <span class="w-8 h-8 rounded-lg bg-accent-soft text-accent flex items-center justify-center shrink-0">
+                  <i data-lucide="clock" class="w-4 h-4"></i>
+                </span>
+                <span>30-minute one-on-one discovery session</span>
+              </div>
+              <div class="flex items-center gap-3 text-sm text-ink">
+                <span class="w-8 h-8 rounded-lg bg-accent-soft text-accent flex items-center justify-center shrink-0">
+                  <i data-lucide="calendar-check" class="w-4 h-4"></i>
+                </span>
+                <span>Synced with live Google Calendar availability</span>
+              </div>
+              <div class="flex items-center gap-3 text-sm text-ink">
+                <span class="w-8 h-8 rounded-lg bg-accent-soft text-accent flex items-center justify-center shrink-0">
+                  <i data-lucide="video" class="w-4 h-4"></i>
+                </span>
+                <span>Automatic confirmation &amp; video meeting link</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Google Calendar Appointment Schedule Container -->
+          <div class="lg:col-span-7">
+            <div id="booking-container" class="bg-white rounded-2xl border border-borderline shadow-subtle overflow-hidden">
+              <!-- Rendered dynamically by renderBookingSection() -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 7. CONTACT SECTION ==================== -->
+    <section id="contact" class="py-20 sm:py-28 border-t border-borderline bg-white/60">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start reveal">
+          <!-- Left Contact Information -->
+          <div class="lg:col-span-5 space-y-7">
+            <div>
+              <p class="text-xs font-semibold tracking-[0.16em] uppercase text-accent">Contact</p>
+              <h2 class="font-display font-bold text-3xl sm:text-4xl text-ink mt-3">
+                Have a Project in Mind?
+              </h2>
+              <p class="text-base text-muted leading-relaxed mt-3">
+                I'd love to hear about your brand, your ideas and what you're looking to create. Let's start a conversation.
+              </p>
+            </div>
+
+            <!-- Direct Contact Cards -->
+            <div class="space-y-3">
+              <!-- WhatsApp -->
+              <a
+                id="contact-whatsapp-link"
+                href="#contact"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="flex items-center justify-between gap-4 p-4 rounded-2xl bg-white border border-borderline hover:border-accent/40 hover:shadow-subtle transition-all group"
+              >
+                <div class="flex items-center gap-3.5 min-w-0">
+                  <span class="w-10 h-10 rounded-xl bg-accent-soft text-accent flex items-center justify-center shrink-0 group-hover:bg-accent group-hover:text-white transition-colors">
+                    <i data-lucide="message-circle" class="w-5 h-5"></i>
+                  </span>
+                  <div class="min-w-0">
+                    <p class="text-xs font-medium text-muted">WhatsApp Direct</p>
+                    <p id="contact-whatsapp-display" class="text-sm font-semibold text-ink truncate mt-0.5">[ADD WHATSAPP NUMBER]</p>
+                  </div>
+                </div>
+                <i data-lucide="arrow-up-right" class="w-4 h-4 text-muted group-hover:text-accent shrink-0"></i>
+              </a>
+
+              <!-- Email -->
+              <a
+                id="contact-email-link"
+                href="#contact"
+                class="flex items-center justify-between gap-4 p-4 rounded-2xl bg-white border border-borderline hover:border-accent/40 hover:shadow-subtle transition-all group"
+              >
+                <div class="flex items-center gap-3.5 min-w-0">
+                  <span class="w-10 h-10 rounded-xl bg-accent-soft text-accent flex items-center justify-center shrink-0 group-hover:bg-accent group-hover:text-white transition-colors">
+                    <i data-lucide="mail" class="w-5 h-5"></i>
+                  </span>
+                  <div class="min-w-0">
+                    <p class="text-xs font-medium text-muted">Email</p>
+                    <p id="contact-email-display" class="text-sm font-semibold text-ink truncate mt-0.5">[ADD PROFESSIONAL EMAIL]</p>
+                  </div>
+                </div>
+                <i data-lucide="arrow-up-right" class="w-4 h-4 text-muted group-hover:text-accent shrink-0"></i>
+              </a>
+
+              <!-- Instagram -->
+              <a
+                id="contact-instagram-link"
+                href="#contact"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="flex items-center justify-between gap-4 p-4 rounded-2xl bg-white border border-borderline hover:border-accent/40 hover:shadow-subtle transition-all group"
+              >
+                <div class="flex items-center gap-3.5 min-w-0">
+                  <span class="w-10 h-10 rounded-xl bg-accent-soft text-accent flex items-center justify-center shrink-0 group-hover:bg-accent group-hover:text-white transition-colors">
+                    <i data-lucide="instagram" class="w-5 h-5"></i>
+                  </span>
+                  <div class="min-w-0">
+                    <p class="text-xs font-medium text-muted">Instagram</p>
+                    <p id="contact-instagram-display" class="text-sm font-semibold text-ink truncate mt-0.5">[ADD INSTAGRAM PROFILE URL]</p>
+                  </div>
+                </div>
+                <i data-lucide="arrow-up-right" class="w-4 h-4 text-muted group-hover:text-accent shrink-0"></i>
+              </a>
+            </div>
+
+            <!-- Central Config Trigger -->
+            <div class="pt-1">
+              <button
+                type="button"
+                id="open-config-btn"
+                class="inline-flex items-center gap-2 text-xs font-medium text-muted hover:text-accent transition-colors"
+              >
+                <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i>
+                <span>Configure contact &amp; Google Calendar links</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Right Contact Form -->
+          <div class="lg:col-span-7">
+            <form id="inquiry-form" novalidate class="bg-white rounded-2xl p-6 sm:p-8 border border-borderline shadow-subtle space-y-5">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                  <label for="field-name" class="block text-xs font-medium text-ink mb-2">Full Name <span class="text-accent">*</span></label>
+                  <input
+                    id="field-name"
+                    name="fullName"
+                    type="text"
+                    required
+                    autocomplete="name"
+                    placeholder="Your full name"
+                    class="w-full px-4 py-3 rounded-xl bg-canvas border border-borderline text-sm text-ink placeholder:text-muted/70 focus:outline-none focus:border-accent focus:bg-white transition-colors"
+                  />
+                </div>
+                <div>
+                  <label for="field-email" class="block text-xs font-medium text-ink mb-2">Email Address <span class="text-accent">*</span></label>
+                  <input
+                    id="field-email"
+                    name="email"
+                    type="email"
+                    required
+                    autocomplete="email"
+                    placeholder="you@brand.com"
+                    class="w-full px-4 py-3 rounded-xl bg-canvas border border-borderline text-sm text-ink placeholder:text-muted/70 focus:outline-none focus:border-accent focus:bg-white transition-colors"
+                  />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                  <label for="field-brand" class="block text-xs font-medium text-ink mb-2">Brand / Company Name</label>
+                  <input
+                    id="field-brand"
+                    name="brand"
+                    type="text"
+                    autocomplete="organization"
+                    placeholder="Your brand or company"
+                    class="w-full px-4 py-3 rounded-xl bg-canvas border border-borderline text-sm text-ink placeholder:text-muted/70 focus:outline-none focus:border-accent focus:bg-white transition-colors"
+                  />
+                </div>
+                <div>
+                  <label for="field-service" class="block text-xs font-medium text-ink mb-2">Service Required <span class="text-accent">*</span></label>
+                  <select
+                    id="field-service"
+                    name="service"
+                    required
+                    class="w-full px-4 py-3 rounded-xl bg-canvas border border-borderline text-sm text-ink focus:outline-none focus:border-accent focus:bg-white transition-colors"
+                  >
+                    <option value="">Select a service</option>
+                    <option value="UGC Video Ads">UGC Video Ads</option>
+                    <option value="AI UGC Ads">AI UGC Ads</option>
+                    <option value="AI Video Commercials">AI Video Commercials</option>
+                    <option value="Product Video Ads">Product Video Ads</option>
+                    <option value="Social Media Video Ads">Social Media Video Ads</option>
+                    <option value="Multiple / Custom Project">Multiple / Custom Project</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label for="field-description" class="block text-xs font-medium text-ink mb-2">Project Description <span class="text-accent">*</span></label>
+                <textarea
+                  id="field-description"
+                  name="description"
+                  rows="4"
+                  required
+                  placeholder="Tell me about your product, target audience, and the type of video ad you want to create..."
+                  class="w-full px-4 py-3 rounded-xl bg-canvas border border-borderline text-sm text-ink placeholder:text-muted/70 focus:outline-none focus:border-accent focus:bg-white transition-colors resize-y"
+                ></textarea>
+              </div>
+
+              <!-- Status Message Banner -->
+              <div id="form-feedback" class="hidden rounded-xl px-4 py-3 text-sm" role="status" aria-live="polite"></div>
+
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-1">
+                <button
+                  id="submit-inquiry-btn"
+                  type="submit"
+                  class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-ink text-white text-sm font-medium hover:bg-accent transition-colors duration-200 disabled:opacity-60"
+                >
+                  <span>Send Inquiry</span>
+                  <i data-lucide="send" class="w-4 h-4"></i>
+                </button>
+                <p class="text-xs text-muted">
+                  Direct personal response from Ghanshyam.
+                </p>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 8. FINAL CALL TO ACTION ==================== -->
+    <section class="py-16 sm:py-24 border-t border-borderline">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 reveal">
+        <div class="rounded-3xl bg-ink text-white px-7 py-14 sm:px-14 sm:py-20 text-center">
+          <p class="text-xs font-semibold tracking-[0.18em] uppercase text-white/60">
+            LET'S WORK WITH GHANSHYAM
+          </p>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-white mt-4 max-w-2xl mx-auto leading-tight">
+            Good Ideas Deserve Great Videos.
+          </h2>
+          <p class="text-base sm:text-lg text-white/70 mt-4 max-w-xl mx-auto">
+            Let's connect and create something amazing for your brand.
+          </p>
+          <div class="flex flex-wrap items-center justify-center gap-3.5 mt-9">
+            <a href="#contact" class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-white text-ink text-sm font-semibold hover:bg-accent-soft hover:text-accent transition-colors duration-200">
+              <span>Let's Work with Ghanshyam</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </a>
+            <a href="#booking" class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-transparent text-white text-sm font-medium border border-white/25 hover:border-white hover:bg-white/10 transition-colors duration-200">
+              <i data-lucide="calendar" class="w-4 h-4"></i>
+              <span>Book a One-on-One Meeting</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== 9. MINIMAL FOOTER ==================== -->
+  <footer class="border-t border-borderline py-12 sm:py-14 bg-canvas">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-8 pb-8 border-b border-borderline">
+        <div>
+          <a href="#home" class="font-display font-bold text-sm tracking-[0.12em] uppercase text-ink">
+            Let's Work with Ghanshyam
+          </a>
+          <p class="text-xs text-muted mt-1.5">
+            AI Video Ad Creator | Creative Video Production
+          </p>
+        </div>
+
+        <nav aria-label="Footer" class="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-muted">
+          <a href="#home" class="hover:text-ink transition-colors">Home</a>
+          <a href="#about" class="hover:text-ink transition-colors">About</a>
+          <a href="#services" class="hover:text-ink transition-colors">Services</a>
+          <a href="#portfolio" class="hover:text-ink transition-colors">Portfolio</a>
+          <a href="#contact" class="hover:text-ink transition-colors">Contact</a>
+        </nav>
+
+        <div class="flex items-center gap-5 text-sm font-medium text-ink">
+          <a id="footer-instagram-link" href="#contact" target="_blank" rel="noopener noreferrer" class="hover:text-accent transition-colors">Instagram</a>
+          <a id="footer-whatsapp-link" href="#contact" target="_blank" rel="noopener noreferrer" class="hover:text-accent transition-colors">WhatsApp</a>
+          <a id="footer-email-link" href="#contact" class="hover:text-accent transition-colors">Email</a>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-muted">
+        <p>&copy; 2026 Let's Work with Ghanshyam. All Rights Reserved.</p>
+        <p>Creative Video Ads. Smarter Storytelling. Better Brand Experiences.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== VIDEO PLAYER MODAL ==================== -->
+  <div id="video-modal" class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-ink/75 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="video-modal-title">
+    <div class="modal-panel w-full max-w-4xl bg-white rounded-2xl overflow-hidden shadow-elevated border border-borderline">
+      <div class="px-5 py-4 border-b border-borderline flex items-center justify-between gap-4">
+        <div class="min-w-0">
+          <span id="video-modal-category" class="inline-block text-[11px] font-semibold uppercase tracking-wider text-accent">Category</span>
+          <h3 id="video-modal-title" class="font-display font-semibold text-base sm:text-lg text-ink truncate mt-0.5">Video Title</h3>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button
+            type="button"
+            id="video-modal-edit-btn"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-borderline text-xs font-medium text-ink hover:border-accent hover:text-accent transition-colors"
+          >
+            <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+            <span>Edit</span>
+          </button>
+          <button
+            type="button"
+            id="close-video-modal-btn"
+            aria-label="Close video player"
+            class="w-9 h-9 rounded-full bg-canvas hover:bg-neutral-200 text-ink flex items-center justify-center transition-colors"
+          >
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+
+      <div id="video-modal-stage" class="aspect-video-clean bg-ink relative flex items-center justify-center overflow-hidden">
+        <!-- Populated dynamically with <video>, <iframe>, or placeholder stage -->
+      </div>
+
+      <div id="video-modal-footer" class="px-5 py-3.5 bg-canvas border-t border-borderline flex flex-wrap items-center justify-between gap-3 text-xs text-muted">
+        <p id="video-modal-note">Replace with your own MP4 file or video URL anytime.</p>
+        <a href="#contact" id="video-modal-inquire-link" class="font-medium text-accent hover:underline inline-flex items-center gap-1">
+          <span>Want a video like this? Let's talk</span>
+          <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== PORTFOLIO ADD / EDIT VIDEO MODAL ==================== -->
+  <div id="editor-modal" class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-ink/60 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="editor-modal-heading">
+    <div class="modal-panel w-full max-w-lg bg-white rounded-2xl overflow-hidden shadow-elevated border border-borderline max-h-[90vh] flex flex-col">
+      <div class="px-6 py-4 border-b border-borderline flex items-center justify-between">
+        <h3 id="editor-modal-heading" class="font-display font-semibold text-base text-ink">Add / Replace Portfolio Video</h3>
+        <button type="button" id="close-editor-modal-btn" aria-label="Close video editor" class="w-8 h-8 rounded-full bg-canvas hover:bg-neutral-200 flex items-center justify-center text-ink">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <form id="video-editor-form" class="p-6 space-y-4 overflow-y-auto">
+        <input type="hidden" id="edit-video-id" />
+
+        <div>
+          <label for="edit-video-title" class="block text-xs font-medium text-ink mb-1.5">Project Title <span class="text-accent">*</span></label>
+          <input id="edit-video-title" type="text" required placeholder="e.g. Skincare Product Launch Ad" class="w-full px-3.5 py-2.5 rounded-xl bg-canvas border border-borderline text-sm text-ink focus:outline-none focus:border-accent focus:bg-white" />
+        </div>
+
+        <div>
+          <label for="edit-video-category" class="block text-xs font-medium text-ink mb-1.5">Category <span class="text-accent">*</span></label>
+          <select id="edit-video-category" required class="w-full px-3.5 py-2.5 rounded-xl bg-canvas border border-borderline text-sm text-ink focus:outline-none focus:border-accent focus:bg-white">
+            <option value="UGC Ads">UGC Ads</option>
+            <option value="AI Video Ads">AI Video Ads</option>
+            <option value="Product Commercials">Product Commercials</option>
+            <option value="AI Influencer Videos">AI Influencer Videos</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="edit-video-url" class="block text-xs font-medium text-ink mb-1.5">Video URL (MP4, YouTube, or Vimeo)</label>
+          <input id="edit-video-url" type="url" placeholder="https://... (.mp4, youtube.com/watch?v=..., or vimeo.com/...)" class="w-full px-3.5 py-2.5 rounded-xl bg-canvas border border-borderline text-sm text-ink focus:outline-none focus:border-accent focus:bg-white" />
+        </div>
+
+        <div>
+          <label for="edit-video-file" class="block text-xs font-medium text-ink mb-1.5">Or Upload MP4 File (plays immediately)</label>
+          <input id="edit-video-file" type="file" accept="video/mp4,video/webm,video/quicktime" class="block w-full text-xs text-muted file:mr-3 file:py-2 file:px-3.5 file:rounded-full file:border-0 file:text-xs file:font-medium file:bg-accent-soft file:text-accent hover:file:bg-accent hover:file:text-white file:cursor-pointer" />
+          <p id="edit-video-file-name" class="text-[11px] text-accent mt-1 hidden"></p>
+        </div>
+
+        <div class="pt-2 border-t border-borderline">
+          <label for="edit-thumb-url" class="block text-xs font-medium text-ink mb-1.5">Custom Thumbnail URL (optional)</label>
+          <input id="edit-thumb-url" type="url" placeholder="https://.../thumbnail.jpg" class="w-full px-3.5 py-2.5 rounded-xl bg-canvas border border-borderline text-sm text-ink focus:outline-none focus:border-accent focus:bg-white" />
+        </div>
+
+        <div>
+          <label for="edit-thumb-file" class="block text-xs font-medium text-ink mb-1.5">Or Upload Custom Thumbnail Image</label>
+          <input id="edit-thumb-file" type="file" accept="image/*" class="block w-full text-xs text-muted file:mr-3 file:py-2 file:px-3.5 file:rounded-full file:border-0 file:text-xs file:font-medium file:bg-canvas file:text-ink hover:file:bg-neutral-200 file:cursor-pointer" />
+        </div>
+
+        <div class="flex items-center justify-between gap-3 pt-3 border-t border-borderline">
+          <button type="button" id="delete-video-btn" class="hidden text-xs font-medium text-red-600 hover:text-red-700 px-3 py-2 rounded-lg hover:bg-red-50 transition-colors">
+            Remove Item
+          </button>
+          <div class="flex items-center gap-2.5 ml-auto">
+            <button type="button" id="cancel-editor-btn" class="px-4 py-2.5 rounded-full border border-borderline text-xs font-medium text-ink hover:bg-canvas transition-colors">Cancel</button>
+            <button type="submit" class="px-5 py-2.5 rounded-full bg-ink text-white text-xs font-medium hover:bg-accent transition-colors">Save Video</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== CENTRAL CONFIGURATION MODAL ==================== -->
+  <div id="config-modal" class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-ink/60 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="config-modal-heading">
+    <div class="modal-panel w-full max-w-lg bg-white rounded-2xl overflow-hidden shadow-elevated border border-borderline max-h-[90vh] flex flex-col">
+      <div class="px-6 py-4 border-b border-borderline flex items-center justify-between">
+        <div>
+          <h3 id="config-modal-heading" class="font-display font-semibold text-base text-ink">Site Configuration</h3>
+          <p class="text-xs text-muted mt-0.5">Update contact details &amp; Google Calendar booking URL in one place.</p>
+        </div>
+        <button type="button" id="close-config-modal-btn" aria-label="Close configuration" class="w-8 h-8 rounded-full bg-canvas hover:bg-neutral-200 flex items-center justify-center text-ink">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <form id="config-form" class="p-6 space-y-4 overflow-y-auto">
+        <div>
+          <label for="cfg-whatsapp" class="block text-xs font-medium text-ink mb-1.5">WhatsApp Number (with country code, e.g. 9198XXXXXXXX)</label>
+          <input id="cfg-whatsapp" type="text" placeholder="[ADD WHATSAPP NUMBER]" class="w-full px-3.5 py-2.5 rounded-xl bg-canvas border border-borderline text-sm text-ink focus:outline-none focus:border-accent focus:bg-white" />
+        </div>
+
+        <div>
+          <label for="cfg-email" class="block text-xs font-medium text-ink mb-1.5">Professional Email Address</label>
+          <input id="cfg-email" type="text" placeholder="[ADD PROFESSIONAL EMAIL]" class="w-full px-3.5 py-2.5 rounded-xl bg-canvas border border-borderline text-sm text-ink focus:outline-none focus:border-accent focus:bg-white" />
+        </div>
+
+        <div>
+          <label for="cfg-instagram" class="block text-xs font-medium text-ink mb-1.5">Instagram Profile URL</label>
+          <input id="cfg-instagram" type="text" placeholder="[ADD INSTAGRAM PROFILE URL]" class="w-full px-3.5 py-2.5 rounded-xl bg-canvas border border-borderline text-sm text-ink focus:outline-none focus:border-accent focus:bg-white" />
+        </div>
+
+        <div>
+          <label for="cfg-calendar" class="block text-xs font-medium text-ink mb-1.5">Google Calendar Appointment Schedule URL</label>
+          <input id="cfg-calendar" type="text" placeholder="[ADD APPOINTMENT SCHEDULE URL]" class="w-full px-3.5 py-2.5 rounded-xl bg-canvas border border-borderline text-sm text-ink focus:outline-none focus:border-accent focus:bg-white" />
+          <p class="text-[11px] text-muted mt-1">Paste your Google Calendar booking link (e.g. https://calendar.google.com/calendar/appointments/schedules/...)</p>
+        </div>
+
+        <div>
+          <label for="cfg-endpoint" class="block text-xs font-medium text-ink mb-1.5">Optional Email Form Endpoint (e.g. Formspree / Web3Forms URL)</label>
+          <input id="cfg-endpoint" type="url" placeholder="https://formspree.io/f/your-form-id (optional)" class="w-full px-3.5 py-2.5 rounded-xl bg-canvas border border-borderline text-sm text-ink focus:outline-none focus:border-accent focus:bg-white" />
+        </div>
+
+        <div class="flex items-center justify-between gap-3 pt-3 border-t border-borderline">
+          <button type="button" id="copy-config-btn" class="inline-flex items-center gap-1.5 text-xs font-medium text-accent hover:underline">
+            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+            <span>Copy SITE_CONFIG</span>
+          </button>
+          <div class="flex items-center gap-2.5">
+            <button type="button" id="cancel-config-btn" class="px-4 py-2.5 rounded-full border border-borderline text-xs font-medium text-ink hover:bg-canvas transition-colors">Cancel</button>
+            <button type="submit" class="px-5 py-2.5 rounded-full bg-ink text-white text-xs font-medium hover:bg-accent transition-colors">Apply Changes</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 max-w-sm px-4 py-3 rounded-xl bg-ink text-white text-xs font-medium shadow-elevated opacity-0 translate-y-2 pointer-events-none transition-all duration-250" role="status" aria-live="polite"></div>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* ======================================================================
+         1. CENTRAL SITE CONFIGURATION — EDIT YOUR DETAILS IN ONE PLACE
+         ====================================================================== */
+      const DEFAULT_SITE_CONFIG = {
+        brandName: "Let's Work with Ghanshyam",
+        whatsappNumber: '[ADD WHATSAPP NUMBER]',
+        whatsappMessage: "Hey Ghanshyam! I visited your portfolio and I'm interested in discussing a project with you.",
+        emailAddress: '[ADD PROFESSIONAL EMAIL]',
+        instagramUrl: '[ADD INSTAGRAM PROFILE URL]',
+        calendarBookingUrl: '[ADD APPOINTMENT SCHEDULE URL]',
+        formEndpoint: '' // Optional: paste a Formspree / Web3Forms endpoint to send form inquiries silently to your inbox
+      };
+
+      /* ======================================================================
+         2. PORTFOLIO VIDEOS — EASY TO REPLACE WITH YOUR REAL WORK
+         Supported videoUrl formats:
+           - Direct MP4/WebM URL: "https://yourdomain.com/videos/ad-01.mp4"
+           - YouTube URL: "https://www.youtube.com/watch?v=VIDEO_ID"
+           - Vimeo URL: "https://vimeo.com/VIDEO_ID"
+         ====================================================================== */
+      const DEFAULT_PORTFOLIO_ITEMS = [
+        {
+          id: 'slot-1',
+          title: 'Product Video Ad — Sample Slot 01',
+          category: 'Product Commercials',
+          thumbnail: 'images/thumb_product_amber.jpg',
+          videoUrl: '',
+          isPlaceholder: true
+        },
+        {
+          id: 'slot-2',
+          title: 'AI Video Commercial — Sample Slot 02',
+          category: 'AI Video Ads',
+          thumbnail: 'images/thumb_audio_commercial.jpg',
+          videoUrl: '',
+          isPlaceholder: true
+        },
+        {
+          id: 'slot-3',
+          title: 'UGC Video Ad — Sample Slot 03',
+          category: 'UGC Ads',
+          thumbnail: 'images/thumb_studio_ugc.jpg',
+          videoUrl: '',
+          isPlaceholder: true
+        },
+        {
+          id: 'slot-4',
+          title: 'AI Influencer Video — Sample Slot 04',
+          category: 'AI Influencer Videos',
+          thumbnail: 'images/thumb_lifestyle_ai.jpg',
+          videoUrl: '',
+          isPlaceholder: true
+        }
+      ];
+
+      const CATEGORIES = [
+        'All Work',
+        'UGC Ads',
+        'AI Video Ads',
+        'Product Commercials',
+        'AI Influencer Videos'
+      ];
+
+      const STORAGE_KEYS = {
+        config: 'lwg_site_config_v1',
+        portfolio: 'lwg_portfolio_items_v1'
+      };
+
+      // State
+      let siteConfig = loadFromStorage(STORAGE_KEYS.config, DEFAULT_SITE_CONFIG);
+      let portfolioItems = loadFromStorage(STORAGE_KEYS.portfolio, DEFAULT_PORTFOLIO_ITEMS);
+      let activeCategory = 'All Work';
+      let activeVideoId = null;
+      let pendingUploadedVideoUrl = '';
+      let pendingUploadedThumbUrl = '';
+      let toastTimer = null;
+
+      /* ======================================================================
+         UTILITIES
+         ====================================================================== */
+      function loadFromStorage(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          if (!raw) return structuredCloneSafe(fallback);
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(fallback)) {
+            return Array.isArray(parsed) && parsed.length > 0 ? parsed : structuredCloneSafe(fallback);
+          }
+          return Object.assign({}, fallback, parsed);
+        } catch (err) {
+          return structuredCloneSafe(fallback);
+        }
+      }
+
+      function saveToStorage(key, value) {
+        try {
+          localStorage.setItem(key, JSON.stringify(value));
+        } catch (err) {
+          // Ignore storage quota / sandbox restrictions gracefully
+        }
+      }
+
+      function structuredCloneSafe(obj) {
+        return JSON.parse(JSON.stringify(obj));
+      }
+
+      function isConfigured(val) {
+        if (!val || typeof val !== 'string') return false;
+        const trimmed = val.trim();
+        return trimmed.length > 0 && !(trimmed.startsWith('[ADD ') && trimmed.endsWith(']'));
+      }
+
+      function sanitizePhone(num) {
+        return String(num || '').replace(/[^\d]/g, '');
+      }
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function showToast(message) {
+        const el = document.getElementById('toast');
+        if (!el) return;
+        el.textContent = message;
+        el.classList.remove('opacity-0', 'translate-y-2', 'pointer-events-none');
+        el.classList.add('opacity-100', 'translate-y-0');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          el.classList.add('opacity-0', 'translate-y-2', 'pointer-events-none');
+          el.classList.remove('opacity-100', 'translate-y-0');
+        }, 3200);
+      }
+
+      function copyText(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          return navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
+        }
+        return Promise.resolve(fallbackCopy(text));
+      }
+
+      function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+
+      function parseEmbedUrl(url) {
+        if (!url) return null;
+        const clean = url.trim();
+
+        // YouTube watch / share / shorts
+        const ytMatch = clean.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+        if (ytMatch) {
+          return { type: 'iframe', src: 'https://www.youtube.com/embed/' + ytMatch[1] + '?autoplay=1&rel=0' };
+        }
+
+        // Vimeo
+        const vimeoMatch = clean.match(/vimeo\.com\/(?:video\/)?(\d+)/);
+        if (vimeoMatch) {
+          return { type: 'iframe', src: 'https://player.vimeo.com/video/' + vimeoMatch[1] + '?autoplay=1' };
+        }
+
+        // Blob URL or direct video file
+        if (clean.startsWith('blob:') || /\.(mp4|webm|ogg|mov)(\?.*)?$/i.test(clean)) {
+          return { type: 'video', src: clean };
+        }
+
+        // Fallback: try HTML5 video for direct stream URLs
+        return { type: 'video', src: clean };
+      }
+
+      function refreshIcons() {
+        if (window.lucide && typeof window.lucide.createIcons === 'function') {
+          window.lucide.createIcons();
+        }
+      }
+
+      /* ======================================================================
+         RENDER HERO SHOWCASE SYNCED WITH PORTFOLIO
+         ====================================================================== */
+      function renderHeroShowcase() {
+        const featured = portfolioItems[0];
+        const sub1 = portfolioItems[1] || portfolioItems[0];
+        const sub2 = portfolioItems[3] || portfolioItems[2] || portfolioItems[0];
+
+        if (featured) {
+          document.getElementById('hero-featured-img').src = featured.thumbnail;
+          document.getElementById('hero-featured-cat').textContent = featured.category;
+          document.getElementById('hero-featured-title').textContent = featured.title;
+          document.getElementById('hero-featured-trigger').dataset.videoId = featured.id;
+        }
+        if (sub1) {
+          document.getElementById('hero-sub-1-img').src = sub1.thumbnail;
+          document.getElementById('hero-sub-1-cat').textContent = sub1.category;
+          document.getElementById('hero-sub-1-title').textContent = sub1.title;
+          document.getElementById('hero-sub-1').dataset.videoId = sub1.id;
+        }
+        if (sub2) {
+          document.getElementById('hero-sub-2-img').src = sub2.thumbnail;
+          document.getElementById('hero-sub-2-cat').textContent = sub2.category;
+          document.getElementById('hero-sub-2-title').textContent = sub2.title;
+          document.getElementById('hero-sub-2').dataset.videoId = sub2.id;
+        }
+      }
+
+      /* ======================================================================
+         RENDER PORTFOLIO FILTERS & GRID
+         ====================================================================== */
+      function renderPortfolioFilters() {
+        const container = document.getElementById('portfolio-filters');
+        container.innerHTML = CATEGORIES.map((cat) => {
+          const isActive = cat === activeCategory;
+          const classes = isActive
+            ? 'bg-ink text-white border-ink'
+            : 'bg-white text-muted border-borderline hover:border-ink/40 hover:text-ink';
+          return `
+            <button
+              type="button"
+              role="tab"
+              aria-selected="${isActive}"
+              data-category="${escapeHtml(cat)}"
+              class="portfolio-filter-btn px-4 py-2 rounded-full border text-xs sm:text-sm font-medium transition-colors duration-200 ${classes}"
+            >
+              ${escapeHtml(cat)}
+            </button>
+          `;
+        }).join('');
+      }
+
+      function renderPortfolioGrid() {
+        const grid = document.getElementById('portfolio-grid');
+        const filtered = activeCategory === 'All Work'
+          ? portfolioItems
+          : portfolioItems.filter((item) => item.category === activeCategory);
+
+        if (filtered.length === 0) {
+          grid.innerHTML = `
+            <div class="md:col-span-2 rounded-2xl border border-dashed border-borderline bg-white p-12 text-center">
+              <p class="text-sm font-medium text-ink">No videos in "${escapeHtml(activeCategory)}" yet.</p>
+              <p class="text-xs text-muted mt-1.5">Add a video URL or upload an MP4 file to showcase your work here.</p>
+              <button type="button" id="empty-add-video-btn" class="mt-5 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-ink text-white text-xs font-medium hover:bg-accent transition-colors">
+                <i data-lucide="plus" class="w-4 h-4"></i>
+                <span>Add Video to ${escapeHtml(activeCategory)}</span>
+              </button>
+            </div>
+          `;
+          const emptyBtn = document.getElementById('empty-add-video-btn');
+          if (emptyBtn) {
+            emptyBtn.addEventListener('click', () => openEditorModal(null, activeCategory));
+          }
+          refreshIcons();
+          return;
+        }
+
+        grid.innerHTML = filtered.map((item) => {
+          const badge = item.isPlaceholder && !item.videoUrl
+            ? `<span class="px-2.5 py-0.5 rounded-full bg-canvas border border-borderline text-[11px] font-medium text-muted">Placeholder Slot</span>`
+            : `<span class="px-2.5 py-0.5 rounded-full bg-accent-soft text-[11px] font-medium text-accent">Ready to Play</span>`;
+
+          return `
+            <article class="group bg-white rounded-2xl overflow-hidden border border-borderline shadow-subtle hover:shadow-elevated hover:border-ink/20 transition-all duration-300 flex flex-col">
+              <button
+                type="button"
+                data-play-id="${escapeHtml(item.id)}"
+                class="portfolio-play-trigger relative aspect-video-clean w-full overflow-hidden bg-neutral-100 text-left focus:outline-none focus:ring-2 focus:ring-inset focus:ring-accent"
+                aria-label="Play ${escapeHtml(item.title)}"
+              >
+                <img
+                  src="${escapeHtml(item.thumbnail)}"
+                  alt="${escapeHtml(item.title)}"
+                  loading="lazy"
+                  class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                />
+                <div class="absolute inset-0 bg-ink/10 group-hover:bg-ink/25 transition-colors duration-300"></div>
+
+                <!-- Category Badge -->
+                <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-white/92 backdrop-blur-sm text-[11px] font-medium text-ink">
+                  ${escapeHtml(item.category)}
+                </span>
+
+                <!-- Play Button -->
+                <div class="absolute inset-0 flex items-center justify-center">
+                  <span class="w-14 h-14 rounded-full bg-white/95 text-ink flex items-center justify-center shadow-elevated transition-all duration-300 group-hover:scale-105 group-hover:bg-accent group-hover:text-white">
+                    <i data-lucide="play" class="w-5 h-5 fill-current ml-0.5"></i>
+                  </span>
+                </div>
+              </button>
+
+              <div class="p-5 flex items-center justify-between gap-3">
+                <div class="min-w-0">
+                  <div class="flex items-center gap-2 mb-1.5">
+                    ${badge}
+                  </div>
+                  <h3 class="font-display font-semibold text-base text-ink truncate">
+                    ${escapeHtml(item.title)}
+                  </h3>
+                </div>
+
+                <button
+                  type="button"
+                  data-edit-id="${escapeHtml(item.id)}"
+                  aria-label="Edit ${escapeHtml(item.title)}"
+                  title="Edit title, thumbnail, or video"
+                  class="portfolio-edit-trigger w-9 h-9 rounded-full border border-borderline text-muted hover:text-accent hover:border-accent flex items-center justify-center shrink-0 transition-colors"
+                >
+                  <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                </button>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        refreshIcons();
+      }
+
+      /* ======================================================================
+         RENDER BOOKING SECTION (REAL GOOGLE CALENDAR EMBED OR HONEST PLACEHOLDER)
+         ====================================================================== */
+      function renderBookingSection() {
+        const container = document.getElementById('booking-container');
+        const url = (siteConfig.calendarBookingUrl || '').trim();
+        const hasRealUrl = isConfigured(url) && /^https:\/\//i.test(url);
+
+        if (hasRealUrl) {
+          container.innerHTML = `
+            <div class="p-4 sm:p-5 border-b border-borderline flex flex-wrap items-center justify-between gap-3 bg-canvas/70">
+              <div class="flex items-center gap-2 text-xs font-medium text-ink">
+                <span class="w-2 h-2 rounded-full bg-accent"></span>
+                <span>Google Calendar Appointment Schedule</span>
+              </div>
+              <a
+                href="${escapeHtml(url)}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-ink text-white text-xs font-medium hover:bg-accent transition-colors"
+              >
+                <span>Schedule Your Meeting</span>
+                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+              </a>
+            </div>
+            <div class="w-full bg-white">
+              <iframe
+                src="${escapeHtml(url)}"
+                title="Book a 30-minute meeting with Ghanshyam via Google Calendar"
+                class="w-full h-[540px] border-0"
+                loading="lazy"
+              ></iframe>
+            </div>
+          `;
+        } else {
+          container.innerHTML = `
+            <div class="p-7 sm:p-10 space-y-6">
+              <div class="flex items-center justify-between gap-4 pb-5 border-b border-borderline">
+                <div class="flex items-center gap-3">
+                  <span class="w-10 h-10 rounded-xl bg-accent-soft text-accent flex items-center justify-center">
+                    <i data-lucide="calendar" class="w-5 h-5"></i>
+                  </span>
+                  <div>
+                    <p class="font-display font-semibold text-base text-ink">Google Calendar Appointment Schedule</p>
+                    <p class="text-xs text-muted mt-0.5">30-Minute One-on-One Consultation</p>
+                  </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-canvas border border-borderline text-[11px] font-medium text-muted">
+                  Ready to Connect
+                </span>
+              </div>
+
+              <div class="rounded-xl bg-canvas border border-borderline p-5 space-y-2.5">
+                <p class="text-xs font-semibold uppercase tracking-wider text-muted">Booking URL Placeholder</p>
+                <p class="font-mono text-xs sm:text-sm text-ink break-all bg-white px-3.5 py-2.5 rounded-lg border border-borderline">
+                  [ADD APPOINTMENT SCHEDULE URL]
+                </p>
+                <p class="text-xs text-muted leading-relaxed">
+                  Add your live Google Calendar Appointment Schedule URL in <code class="text-ink font-medium">SITE_CONFIG.calendarBookingUrl</code> (or via the button below) to display real available dates, time slots, and automatic booking confirmations synced directly with your Google Calendar.
+                </p>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-3">
+                <button
+                  type="button"
+                  id="booking-connect-btn"
+                  class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-ink text-white text-sm font-medium hover:bg-accent transition-colors duration-200"
+                >
+                  <i data-lucide="calendar-plus" class="w-4 h-4"></i>
+                  <span>Schedule Your Meeting</span>
+                </button>
+                <a
+                  href="#contact"
+                  class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full bg-white border border-borderline text-sm font-medium text-ink hover:border-ink/40 transition-colors"
+                >
+                  <span>Or Send an Inquiry</span>
+                </a>
+              </div>
+            </div>
+          `;
+
+          const connectBtn = document.getElementById('booking-connect-btn');
+          if (connectBtn) {
+            connectBtn.addEventListener('click', () => {
+              openConfigModal('cfg-calendar');
+              showToast('Paste your Google Calendar Appointment Schedule URL to enable live booking.');
+            });
+          }
+        }
+
+        refreshIcons();
+      }
+
+      /* ======================================================================
+         RENDER CONTACT & FOOTER LINKS FROM CENTRAL SITE_CONFIG
+         ====================================================================== */
+      function renderContactLinks() {
+        const waDisplay = document.getElementById('contact-whatsapp-display');
+        const waLink = document.getElementById('contact-whatsapp-link');
+        const footerWa = document.getElementById('footer-whatsapp-link');
+
+        const emailDisplay = document.getElementById('contact-email-display');
+        const emailLink = document.getElementById('contact-email-link');
+        const footerEmail = document.getElementById('footer-email-link');
+
+        const igDisplay = document.getElementById('contact-instagram-display');
+        const igLink = document.getElementById('contact-instagram-link');
+        const footerIg = document.getElementById('footer-instagram-link');
+
+        // WhatsApp
+        if (isConfigured(siteConfig.whatsappNumber)) {
+          const digits = sanitizePhone(siteConfig.whatsappNumber);
+          const waHref = 'https://wa.me/' + digits + '?text=' + encodeURIComponent(siteConfig.whatsappMessage);
+          waDisplay.textContent = siteConfig.whatsappNumber;
+          waLink.href = waHref;
+          waLink.dataset.unconfigured = 'false';
+          footerWa.href = waHref;
+          footerWa.dataset.unconfigured = 'false';
+        } else {
+          waDisplay.textContent = '[ADD WHATSAPP NUMBER]';
+          waLink.href = '#contact';
+          waLink.dataset.unconfigured = 'whatsapp';
+          footerWa.href = '#contact';
+          footerWa.dataset.unconfigured = 'whatsapp';
+        }
+
+        // Email
+        if (isConfigured(siteConfig.emailAddress)) {
+          const mailHref = 'mailto:' + siteConfig.emailAddress.trim();
+          emailDisplay.textContent = siteConfig.emailAddress.trim();
+          emailLink.href = mailHref;
+          emailLink.dataset.unconfigured = 'false';
+          footerEmail.href = mailHref;
+          footerEmail.dataset.unconfigured = 'false';
+        } else {
+          emailDisplay.textContent = '[ADD PROFESSIONAL EMAIL]';
+          emailLink.href = '#contact';
+          emailLink.dataset.unconfigured = 'email';
+          footerEmail.href = '#contact';
+          footerEmail.dataset.unconfigured = 'email';
+        }
+
+        // Instagram
+        if (isConfigured(siteConfig.instagramUrl)) {
+          const igHref = siteConfig.instagramUrl.trim();
+          igDisplay.textContent = igHref.replace(/^https?:\/\/(www\.)?/i, '');
+          igLink.href = igHref;
+          igLink.dataset.unconfigured = 'false';
+          footerIg.href = igHref;
+          footerIg.dataset.unconfigured = 'false';
+        } else {
+          igDisplay.textContent = '[ADD INSTAGRAM PROFILE URL]';
+          igLink.href = '#contact';
+          igLink.dataset.unconfigured = 'instagram';
+          footerIg.href = '#contact';
+          footerIg.dataset.unconfigured = 'instagram';
+        }
+      }
+
+      /* ======================================================================
+         VIDEO PLAYER MODAL LOGIC
+         ====================================================================== */
+      function openVideoModal(videoId) {
+        const item = portfolioItems.find((v) => v.id === videoId);
+        if (!item) return;
+
+        activeVideoId = item.id;
+        const modal = document.getElementById('video-modal');
+        const stage = document.getElementById('video-modal-stage');
+        document.getElementById('video-modal-category').textContent = item.category;
+        document.getElementById('video-modal-title').textContent = item.title;
+
+        const parsed = parseEmbedUrl(item.videoUrl);
+
+        if (parsed && parsed.type === 'iframe') {
+          stage.innerHTML = `
+            <iframe
+              src="${escapeHtml(parsed.src)}"
+              title="${escapeHtml(item.title)}"
+              class="w-full h-full border-0"
+              allow="autoplay; fullscreen; picture-in-picture"
+              allowfullscreen
+            ></iframe>
+          `;
+          document.getElementById('video-modal-note').textContent = 'Playing embedded video.';
+        } else if (parsed && parsed.type === 'video') {
+          stage.innerHTML = `
+            <video
+              src="${escapeHtml(parsed.src)}"
+              poster="${escapeHtml(item.thumbnail)}"
+              controls
+              autoplay
+              playsinline
+              class="w-full h-full object-contain bg-ink"
+            >
+              Your browser does not support HTML5 video playback.
+            </video>
+          `;
+          document.getElementById('video-modal-note').textContent = 'Playing MP4 video.';
+        } else {
+          stage.innerHTML = `
+            <img src="${escapeHtml(item.thumbnail)}" alt="${escapeHtml(item.title)}" class="w-full h-full object-cover opacity-55" />
+            <div class="absolute inset-0 bg-ink/45 flex flex-col items-center justify-center text-center p-6">
+              <div class="w-12 h-12 rounded-full bg-white/15 border border-white/25 text-white flex items-center justify-center mb-4">
+                <i data-lucide="upload-cloud" class="w-5 h-5"></i>
+              </div>
+              <p class="font-display font-semibold text-white text-base sm:text-lg">Portfolio Video Placeholder</p>
+              <p class="text-xs sm:text-sm text-white/80 max-w-md mt-1.5">
+                Attach your own MP4 file or paste a YouTube, Vimeo, or direct MP4 URL to play your real video right here.
+              </p>
+              <button
+                type="button"
+                id="stage-upload-btn"
+                class="mt-5 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-ink text-xs font-semibold hover:bg-accent-soft hover:text-accent transition-colors"
+              >
+                <i data-lucide="film" class="w-4 h-4"></i>
+                <span>Upload MP4 or Add Video URL</span>
+              </button>
+            </div>
+          `;
+          document.getElementById('video-modal-note').textContent = 'Placeholder slot — ready for your real video.';
+          const stageUploadBtn = document.getElementById('stage-upload-btn');
+          if (stageUploadBtn) {
+            stageUploadBtn.addEventListener('click', () => {
+              closeVideoModal();
+              openEditorModal(item.id);
+            });
+          }
+        }
+
+        modal.classList.add('is-open');
+        document.body.style.overflow = 'hidden';
+        refreshIcons();
+      }
+
+      function closeVideoModal() {
+        const modal = document.getElementById('video-modal');
+        const stage = document.getElementById('video-modal-stage');
+        modal.classList.remove('is-open');
+        stage.innerHTML = ''; // Stops video/iframe playback cleanly
+        document.body.style.overflow = '';
+        activeVideoId = null;
+      }
+
+      /* ======================================================================
+         PORTFOLIO EDITOR MODAL LOGIC
+         ====================================================================== */
+      function openEditorModal(videoId, presetCategory) {
+        const modal = document.getElementById('editor-modal');
+        const form = document.getElementById('video-editor-form');
+        const deleteBtn = document.getElementById('delete-video-btn');
+        const heading = document.getElementById('editor-modal-heading');
+        const fileNameLabel = document.getElementById('edit-video-file-name');
+
+        form.reset();
+        pendingUploadedVideoUrl = '';
+        pendingUploadedThumbUrl = '';
+        fileNameLabel.classList.add('hidden');
+        fileNameLabel.textContent = '';
+
+        if (videoId) {
+          const item = portfolioItems.find((v) => v.id === videoId);
+          if (item) {
+            heading.textContent = 'Edit Portfolio Video';
+            document.getElementById('edit-video-id').value = item.id;
+            document.getElementById('edit-video-title').value = item.title;
+            document.getElementById('edit-video-category').value = item.category;
+            document.getElementById('edit-video-url').value = item.videoUrl && !item.videoUrl.startsWith('blob:') ? item.videoUrl : '';
+            document.getElementById('edit-thumb-url').value = item.thumbnail && item.thumbnail.startsWith('http') ? item.thumbnail : '';
+            deleteBtn.classList.remove('hidden');
+          }
+        } else {
+          heading.textContent = 'Add New Portfolio Video';
+          document.getElementById('edit-video-id').value = '';
+          if (presetCategory && presetCategory !== 'All Work') {
+            document.getElementById('edit-video-category').value = presetCategory;
+          }
+          deleteBtn.classList.add('hidden');
+        }
+
+        modal.classList.add('is-open');
+        document.body.style.overflow = 'hidden';
+        refreshIcons();
+      }
+
+      function closeEditorModal() {
+        document.getElementById('editor-modal').classList.remove('is-open');
+        document.body.style.overflow = '';
+      }
+
+      /* ======================================================================
+         CENTRAL CONFIGURATION MODAL LOGIC
+         ====================================================================== */
+      function openConfigModal(focusFieldId) {
+        document.getElementById('cfg-whatsapp').value = isConfigured(siteConfig.whatsappNumber) ? siteConfig.whatsappNumber : '';
+        document.getElementById('cfg-email').value = isConfigured(siteConfig.emailAddress) ? siteConfig.emailAddress : '';
+        document.getElementById('cfg-instagram').value = isConfigured(siteConfig.instagramUrl) ? siteConfig.instagramUrl : '';
+        document.getElementById('cfg-calendar').value = isConfigured(siteConfig.calendarBookingUrl) ? siteConfig.calendarBookingUrl : '';
+        document.getElementById('cfg-endpoint').value = siteConfig.formEndpoint || '';
+
+        document.getElementById('config-modal').classList.add('is-open');
+        document.body.style.overflow = 'hidden';
+
+        if (focusFieldId) {
+          setTimeout(() => {
+            const el = document.getElementById(focusFieldId);
+            if (el) el.focus();
+          }, 120);
+        }
+      }
+
+      function closeConfigModal() {
+        document.getElementById('config-modal').classList.remove('is-open');
+        document.body.style.overflow = '';
+      }
+
+      /* ======================================================================
+         CONTACT FORM VALIDATION & SUBMISSION
+         ====================================================================== */
+      function showFormFeedback(type, message) {
+        const box = document.getElementById('form-feedback');
+        box.classList.remove('hidden', 'bg-accent-soft', 'text-accent', 'border', 'border-accent/25', 'bg-red-50', 'text-red-700', 'border-red-200', 'bg-amber-50', 'text-amber-900', 'border-amber-200');
+
+        if (type === 'success') {
+          box.classList.add('bg-accent-soft', 'text-accent', 'border', 'border-accent/25');
+        } else if (type === 'error') {
+          box.classList.add('bg-red-50', 'text-red-700', 'border', 'border-red-200');
+        } else {
+          box.classList.add('bg-amber-50', 'text-amber-900', 'border', 'border-amber-200');
+        }
+        box.textContent = message;
+      }
+
+      async function handleInquirySubmit(e) {
+        e.preventDefault();
+        const name = document.getElementById('field-name').value.trim();
+        const email = document.getElementById('field-email').value.trim();
+        const brand = document.getElementById('field-brand').value.trim();
+        const service = document.getElementById('field-service').value.trim();
+        const description = document.getElementById('field-description').value.trim();
+        const submitBtn = document.getElementById('submit-inquiry-btn');
+
+        // Validate required fields
+        if (!name || !email || !service || !description) {
+          showFormFeedback('error', 'Please fill in all required fields (Full Name, Email Address, Service Required, and Project Description).');
+          return;
+        }
+
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailPattern.test(email)) {
+          showFormFeedback('error', 'Please enter a valid email address.');
+          document.getElementById('field-email').focus();
+          return;
+        }
+
+        const payload = {
+          fullName: name,
+          email: email,
+          brand: brand || 'Not specified',
+          service: service,
+          description: description
+        };
+
+        // Case 1: Form endpoint configured (e.g. Formspree / Web3Forms)
+        if (siteConfig.formEndpoint && /^https:\/\//i.test(siteConfig.formEndpoint.trim())) {
+          submitBtn.disabled = true;
+          try {
+            const res = await fetch(siteConfig.formEndpoint.trim(), {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+              body: JSON.stringify(payload)
+            });
+            if (!res.ok) throw new Error('Submission failed');
+            showFormFeedback('success', 'Thank you, ' + name + '. Your project inquiry has been sent — Ghanshyam will respond shortly.');
+            document.getElementById('inquiry-form').reset();
+          } catch (err) {
+            showFormFeedback('error', 'Could not send your inquiry right now. Please try again or reach out directly via email or WhatsApp.');
+          } finally {
+            submitBtn.disabled = false;
+          }
+          return;
+        }
+
+        // Case 2: Professional email configured -> open pre-filled email draft
+        if (isConfigured(siteConfig.emailAddress)) {
+          const subject = 'Project Inquiry: ' + service + (brand ? ' — ' + brand : '');
+          const body = [
+            'Hi Ghanshyam,',
+            '',
+            'Name: ' + name,
+            'Email: ' + email,
+            'Brand / Company: ' + (brand || 'N/A'),
+            'Service Required: ' + service,
+            '',
+            'Project Description:',
+            description
+          ].join('\n');
+
+          window.location.href = 'mailto:' + encodeURIComponent(siteConfig.emailAddress.trim())
+            + '?subject=' + encodeURIComponent(subject)
+            + '&body=' + encodeURIComponent(body);
+
+          showFormFeedback('success', 'Your email app has been opened with your inquiry details ready to send to ' + siteConfig.emailAddress.trim() + '.');
+          document.getElementById('inquiry-form').reset();
+          return;
+        }
+
+        // Case 3: Email still placeholder -> honest notice without faking delivery
+        showFormFeedback('info', 'Inquiry validated! Add your professional email or form endpoint in Site Configuration to deliver inquiries directly to your inbox.');
+        openConfigModal('cfg-email');
+      }
+
+      /* ======================================================================
+         EVENT LISTENERS & INITIALIZATION
+         ====================================================================== */
+      function initEvents() {
+        // Sticky header border on scroll
+        const header = document.getElementById('site-header');
+        window.addEventListener('scroll', () => {
+          if (window.scrollY > 12) {
+            header.classList.add('border-borderline');
+            header.classList.remove('border-transparent');
+          } else {
+            header.classList.remove('border-borderline');
+            header.classList.add('border-transparent');
+          }
+        }, { passive: true });
+
+        // Mobile menu toggle
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const iconOpen = document.getElementById('mobile-menu-icon-open');
+        const iconClose = document.getElementById('mobile-menu-icon-close');
+
+        function closeMobileMenu() {
+          mobileMenu.classList.add('hidden');
+          mobileBtn.setAttribute('aria-expanded', 'false');
+          iconOpen.classList.remove('hidden');
+          iconClose.classList.add('hidden');
+        }
+
+        mobileBtn.addEventListener('click', () => {
+          const isOpen = !mobileMenu.classList.contains('hidden');
+          if (isOpen) {
+            closeMobileMenu();
+          } else {
+            mobileMenu.classList.remove('hidden');
+            mobileBtn.setAttribute('aria-expanded', 'true');
+            iconOpen.classList.add('hidden');
+            iconClose.classList.remove('hidden');
+          }
+        });
+
+        document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+          link.addEventListener('click', closeMobileMenu);
+        });
+
+        // Hero showcase triggers
+        ['hero-featured-trigger', 'hero-sub-1', 'hero-sub-2'].forEach((id) => {
+          const btn = document.getElementById(id);
+          if (btn) {
+            btn.addEventListener('click', () => {
+              const vid = btn.dataset.videoId || (portfolioItems[0] && portfolioItems[0].id);
+              if (vid) openVideoModal(vid);
+            });
+          }
+        });
+
+        // Service card -> pre-select service in contact form & smooth scroll
+        document.querySelectorAll('.select-service-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const serviceName = btn.dataset.service;
+            const select = document.getElementById('field-service');
+            if (select && serviceName) {
+              select.value = serviceName;
+            }
+            document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+          });
+        });
+
+        // Portfolio filter delegation
+        document.getElementById('portfolio-filters').addEventListener('click', (e) => {
+          const btn = e.target.closest('.portfolio-filter-btn');
+          if (!btn) return;
+          activeCategory = btn.dataset.category;
+          renderPortfolioFilters();
+          renderPortfolioGrid();
+        });
+
+        // Portfolio grid delegation (play & edit)
+        document.getElementById('portfolio-grid').addEventListener('click', (e) => {
+          const editBtn = e.target.closest('.portfolio-edit-trigger');
+          if (editBtn) {
+            openEditorModal(editBtn.dataset.editId);
+            return;
+          }
+          const playBtn = e.target.closest('.portfolio-play-trigger');
+          if (playBtn) {
+            openVideoModal(playBtn.dataset.playId);
+          }
+        });
+
+        // Add Video button
+        document.getElementById('open-add-video-btn').addEventListener('click', () => {
+          openEditorModal(null, activeCategory);
+        });
+
+        // Video player modal controls
+        document.getElementById('close-video-modal-btn').addEventListener('click', closeVideoModal);
+        document.getElementById('video-modal').addEventListener('click', (e) => {
+          if (e.target.id === 'video-modal') closeVideoModal();
+        });
+        document.getElementById('video-modal-edit-btn').addEventListener('click', () => {
+          const currentId = activeVideoId;
+          closeVideoModal();
+          if (currentId) openEditorModal(currentId);
+        });
+        document.getElementById('video-modal-inquire-link').addEventListener('click', () => {
+          closeVideoModal();
+        });
+
+        // Editor modal controls
+        document.getElementById('close-editor-modal-btn').addEventListener('click', closeEditorModal);
+        document.getElementById('cancel-editor-btn').addEventListener('click', closeEditorModal);
+        document.getElementById('editor-modal').addEventListener('click', (e) => {
+          if (e.target.id === 'editor-modal') closeEditorModal();
+        });
+
+        // Handle local MP4 upload
+        document.getElementById('edit-video-file').addEventListener('change', (e) => {
+          const file = e.target.files && e.target.files[0];
+          const label = document.getElementById('edit-video-file-name');
+          if (file) {
+            pendingUploadedVideoUrl = URL.createObjectURL(file);
+            label.textContent = 'Selected: ' + file.name;
+            label.classList.remove('hidden');
+          }
+        });
+
+        // Handle local thumbnail upload
+        document.getElementById('edit-thumb-file').addEventListener('change', (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            if (typeof reader.result === 'string') {
+              pendingUploadedThumbUrl = reader.result;
+            }
+          };
+          reader.readAsDataURL(file);
+        });
+
+        // Save video form
+        document.getElementById('video-editor-form').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const id = document.getElementById('edit-video-id').value.trim();
+          const title = document.getElementById('edit-video-title').value.trim();
+          const category = document.getElementById('edit-video-category').value;
+          const urlInput = document.getElementById('edit-video-url').value.trim();
+          const thumbUrlInput = document.getElementById('edit-thumb-url').value.trim();
+
+          if (!title) return;
+
+          const existing = id ? portfolioItems.find((v) => v.id === id) : null;
+          const finalVideoUrl = pendingUploadedVideoUrl || urlInput || (existing ? existing.videoUrl : '');
+          const finalThumb = pendingUploadedThumbUrl || thumbUrlInput || (existing ? existing.thumbnail : DEFAULT_PORTFOLIO_ITEMS[0].thumbnail);
+
+          if (existing) {
+            existing.title = title;
+            existing.category = category;
+            existing.videoUrl = finalVideoUrl;
+            existing.thumbnail = finalThumb;
+            existing.isPlaceholder = !finalVideoUrl;
+          } else {
+            portfolioItems.unshift({
+              id: 'vid-' + Date.now(),
+              title: title,
+              category: category,
+              thumbnail: finalThumb,
+              videoUrl: finalVideoUrl,
+              isPlaceholder: !finalVideoUrl
+            });
+          }
+
+          // Persist non-blob items cleanly
+          const persistable = portfolioItems.map((item) =>
+            item.videoUrl && item.videoUrl.startsWith('blob:')
+              ? Object.assign({}, item, { videoUrl: '' })
+              : item
+          );
+          saveToStorage(STORAGE_KEYS.portfolio, persistable);
+
+          renderHeroShowcase();
+          renderPortfolioGrid();
+          closeEditorModal();
+          showToast(existing ? 'Portfolio video updated.' : 'New video added to portfolio.');
+        });
+
+        // Delete video item
+        document.getElementById('delete-video-btn').addEventListener('click', () => {
+          const id = document.getElementById('edit-video-id').value.trim();
+          if (!id) return;
+          portfolioItems = portfolioItems.filter((v) => v.id !== id);
+          if (portfolioItems.length === 0) {
+            portfolioItems = structuredCloneSafe(DEFAULT_PORTFOLIO_ITEMS);
+          }
+          saveToStorage(STORAGE_KEYS.portfolio, portfolioItems);
+          renderHeroShowcase();
+          renderPortfolioGrid();
+          closeEditorModal();
+          showToast('Portfolio item removed.');
+        });
+
+        // Config modal controls
+        document.getElementById('open-config-btn').addEventListener('click', () => openConfigModal());
+        document.getElementById('close-config-modal-btn').addEventListener('click', closeConfigModal);
+        document.getElementById('cancel-config-btn').addEventListener('click', closeConfigModal);
+        document.getElementById('config-modal').addEventListener('click', (e) => {
+          if (e.target.id === 'config-modal') closeConfigModal();
+        });
+
+        document.getElementById('config-form').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const wa = document.getElementById('cfg-whatsapp').value.trim();
+          const em = document.getElementById('cfg-email').value.trim();
+          const ig = document.getElementById('cfg-instagram').value.trim();
+          const cal = document.getElementById('cfg-calendar').value.trim();
+          const ep = document.getElementById('cfg-endpoint').value.trim();
+
+          siteConfig = {
+            brandName: DEFAULT_SITE_CONFIG.brandName,
+            whatsappNumber: wa || '[ADD WHATSAPP NUMBER]',
+            whatsappMessage: DEFAULT_SITE_CONFIG.whatsappMessage,
+            emailAddress: em || '[ADD PROFESSIONAL EMAIL]',
+            instagramUrl: ig || '[ADD INSTAGRAM PROFILE URL]',
+            calendarBookingUrl: cal || '[ADD APPOINTMENT SCHEDULE URL]',
+            formEndpoint: ep
+          };
+
+          saveToStorage(STORAGE_KEYS.config, siteConfig);
+          renderContactLinks();
+          renderBookingSection();
+          closeConfigModal();
+          showToast('Site configuration updated.');
+        });
+
+        document.getElementById('copy-config-btn').addEventListener('click', () => {
+          const snippet = 'const DEFAULT_SITE_CONFIG = ' + JSON.stringify(siteConfig, null, 2) + ';';
+          copyText(snippet).then(() => showToast('SITE_CONFIG copied to clipboard.'));
+        });
+
+        // Intercept unconfigured contact / footer links so they never lead to dead destinations
+        ['contact-whatsapp-link', 'contact-email-link', 'contact-instagram-link', 'footer-whatsapp-link', 'footer-email-link', 'footer-instagram-link'].forEach((id) => {
+          const el = document.getElementById(id);
+          if (!el) return;
+          el.addEventListener('click', (e) => {
+            const flag = el.dataset.unconfigured;
+            if (flag && flag !== 'false') {
+              e.preventDefault();
+              const fieldMap = { whatsapp: 'cfg-whatsapp', email: 'cfg-email', instagram: 'cfg-instagram' };
+              openConfigModal(fieldMap[flag]);
+              showToast('Add your ' + flag + ' details here to activate this link.');
+            }
+          });
+        });
+
+        // Contact form submission
+        document.getElementById('inquiry-form').addEventListener('submit', handleInquirySubmit);
+
+        // Escape key closes open modals
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') {
+            if (document.getElementById('video-modal').classList.contains('is-open')) closeVideoModal();
+            if (document.getElementById('editor-modal').classList.contains('is-open')) closeEditorModal();
+            if (document.getElementById('config-modal').classList.contains('is-open')) closeConfigModal();
+          }
+        });
+
+        // IntersectionObserver for subtle scroll reveals
+        const reveals = document.querySelectorAll('.reveal');
+        if ('IntersectionObserver' in window) {
+          const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
+              }
+            });
+          }, { threshold: 0.08, rootMargin: '0px 0px -24px 0px' });
+          reveals.forEach((el) => observer.observe(el));
+        } else {
+          reveals.forEach((el) => el.classList.add('is-visible'));
+        }
+      }
+
+      // Bootstrap on DOMContentLoaded
+      document.addEventListener('DOMContentLoaded', () => {
+        renderHeroShowcase();
+        renderPortfolioFilters();
+        renderPortfolioGrid();
+        renderBookingSection();
+        renderContactLinks();
+        initEvents();
+        refreshIcons();
+      });
+    })();
+  </script>
+</body>
+</html>
