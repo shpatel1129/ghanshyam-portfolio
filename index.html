@@ -330,11 +330,11 @@
           <!-- Minimal Visual Element -->
           <div class="lg:col-span-5 order-2 lg:order-1">
             <div class="rounded-2xl overflow-hidden bg-white border border-borderline shadow-subtle p-3">
-              <div class="aspect-video-clean rounded-xl overflow-hidden bg-neutral-100">
+              <div class="aspect-square rounded-xl overflow-hidden bg-neutral-100">
                 <img
                   src="images/image.jpeg"
                   alt="Ghanshyam - AI Creative Video Ad Creator"
-                  class="w-full h-full object-cover"
+                  class="w-full h-full object-cover object-top"
                 />
               </div>
               <div class="pt-4 pb-2 px-2 flex items-start justify-between gap-4">
@@ -608,11 +608,156 @@
             </div>
           </div>
 
-          <!-- Right Google Calendar Appointment Schedule Container -->
+          <!-- Right Book Your Meeting Card -->
           <div class="lg:col-span-7">
-            <div id="booking-container" class="bg-white rounded-2xl border border-borderline shadow-subtle overflow-hidden">
-              <!-- Rendered dynamically by renderBookingSection() -->
-            </div>
+            <form id="booking-form" novalidate class="bg-white rounded-3xl p-6 sm:p-8 border border-borderline shadow-subtle space-y-6">
+              <!-- Card Header -->
+              <div class="flex items-start gap-4">
+                <div class="w-12 h-12 rounded-full bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
+                  <i data-lucide="calendar" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <h3 class="font-display font-bold text-lg sm:text-xl text-ink leading-snug">Book Your Meeting</h3>
+                  <p class="text-xs sm:text-sm text-muted mt-0.5">Select a date and time, and share a few details.</p>
+                </div>
+              </div>
+
+              <!-- Date & Time Picker Grid -->
+              <div class="grid grid-cols-1 md:grid-cols-12 gap-6 pt-1">
+                <!-- Calendar Column -->
+                <div class="md:col-span-6">
+                  <div class="flex items-center justify-between mb-4 px-1">
+                    <button
+                      type="button"
+                      id="cal-prev-btn"
+                      aria-label="Previous month"
+                      class="w-7 h-7 rounded-full flex items-center justify-center text-ink hover:bg-neutral-100 transition-colors"
+                    >
+                      <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                    </button>
+                    <span id="cal-month-label" class="text-sm font-semibold text-ink">December 2026</span>
+                    <button
+                      type="button"
+                      id="cal-next-btn"
+                      aria-label="Next month"
+                      class="w-7 h-7 rounded-full flex items-center justify-center text-ink hover:bg-neutral-100 transition-colors"
+                    >
+                      <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                    </button>
+                  </div>
+
+                  <div class="grid grid-cols-7 text-center text-[11px] font-medium text-muted mb-2">
+                    <span>Sun</span>
+                    <span>Mon</span>
+                    <span>Tue</span>
+                    <span>Wed</span>
+                    <span>Thu</span>
+                    <span>Fri</span>
+                    <span>Sat</span>
+                  </div>
+
+                  <div id="cal-days-grid" class="grid grid-cols-7 gap-y-1 text-center text-xs">
+                    <!-- Populated dynamically by JS -->
+                  </div>
+                </div>
+
+                <!-- Time Slots Column -->
+                <div class="md:col-span-6 md:border-l md:border-borderline md:pl-6">
+                  <div class="flex items-center gap-2 mb-4">
+                    <i data-lucide="clock" class="w-4 h-4 text-blue-600"></i>
+                    <span class="text-sm font-semibold text-ink">Available Time Slots</span>
+                  </div>
+                  <div id="time-slots-grid" class="grid grid-cols-2 gap-2.5">
+                    <!-- Populated dynamically by JS -->
+                  </div>
+                </div>
+              </div>
+
+              <!-- Form Fields -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
+                <div>
+                  <label for="booking-name" class="block text-xs font-medium text-ink mb-1.5">Your Name <span class="text-ink">*</span></label>
+                  <div class="relative">
+                    <i data-lucide="user" class="w-4 h-4 text-muted/70 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                    <input
+                      id="booking-name"
+                      name="fullName"
+                      type="text"
+                      required
+                      autocomplete="name"
+                      placeholder="John Doe"
+                      class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white border border-borderline text-sm text-ink placeholder:text-muted/60 focus:outline-none focus:border-blue-600 transition-colors"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label for="booking-email" class="block text-xs font-medium text-ink mb-1.5">Your Email <span class="text-ink">*</span></label>
+                  <div class="relative">
+                    <i data-lucide="mail" class="w-4 h-4 text-muted/70 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                    <input
+                      id="booking-email"
+                      name="email"
+                      type="email"
+                      required
+                      autocomplete="email"
+                      placeholder="you@example.com"
+                      class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white border border-borderline text-sm text-ink placeholder:text-muted/60 focus:outline-none focus:border-blue-600 transition-colors"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label for="booking-phone" class="block text-xs font-medium text-ink mb-1.5">Phone Number <span class="text-ink">*</span></label>
+                  <div class="relative">
+                    <i data-lucide="phone" class="w-4 h-4 text-muted/70 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                    <input
+                      id="booking-phone"
+                      name="phone"
+                      type="tel"
+                      required
+                      autocomplete="tel"
+                      placeholder="+91 98765 43210"
+                      class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white border border-borderline text-sm text-ink placeholder:text-muted/60 focus:outline-none focus:border-blue-600 transition-colors"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label for="booking-description" class="block text-xs font-medium text-ink mb-1.5">Project Details (Optional)</label>
+                  <div class="relative">
+                    <i data-lucide="message-square" class="w-4 h-4 text-muted/70 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                    <input
+                      id="booking-description"
+                      name="description"
+                      type="text"
+                      placeholder="Tell us about your project..."
+                      class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white border border-borderline text-sm text-ink placeholder:text-muted/60 focus:outline-none focus:border-blue-600 transition-colors"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <!-- Status Message Banner -->
+              <div id="booking-feedback" class="hidden rounded-xl px-4 py-3 text-sm" role="status" aria-live="polite"></div>
+
+              <!-- Submit Button & Security Note -->
+              <div class="space-y-3 pt-1">
+                <button
+                  id="booking-submit-btn"
+                  type="submit"
+                  class="w-full inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-[#071A3E] text-white text-sm font-medium hover:bg-[#0B2A6F] transition-colors duration-200 disabled:opacity-60"
+                >
+                  <i data-lucide="video" class="w-4 h-4"></i>
+                  <span>Confirm Booking &amp; Get Google Meet Link</span>
+                  <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </button>
+                <p class="flex items-center justify-center gap-1.5 text-xs text-muted">
+                  <i data-lucide="lock" class="w-3.5 h-3.5"></i>
+                  <span>Your information is safe and secure.</span>
+                </p>
+              </div>
+            </form>
           </div>
         </div>
       </div>
@@ -853,9 +998,9 @@
         </nav>
 
         <div class="flex items-center gap-5 text-sm font-medium text-ink">
-          <a id="footer-instagram-link" href="#contact" target="_blank" rel="noopener noreferrer" class="hover:text-accent transition-colors">Instagram</a>
-          <a id="footer-whatsapp-link" href="#contact" target="_blank" rel="noopener noreferrer" class="hover:text-accent transition-colors">WhatsApp</a>
-          <a id="footer-email-link" href="#contact" class="hover:text-accent transition-colors">Email</a>
+          <a id="footer-instagram-link" href="https://www.instagram.com/hustlewithme_11?cnvx=eTNlcjQzdXUzYjY4" target="_blank" rel="noopener noreferrer" class="hover:text-accent transition-colors">Instagram</a>
+          <a id="footer-whatsapp-link" href="https://wa.me/917984996167" target="_blank" rel="noopener noreferrer" class="hover:text-accent transition-colors">WhatsApp</a>
+          <a id="footer-email-link" href="mailto:gbhalala28@gmail.com" class="hover:text-accent transition-colors">Email</a>
         </div>
       </div>
 
@@ -1037,10 +1182,10 @@
          ====================================================================== */
       const DEFAULT_SITE_CONFIG = {
         brandName: "Let's Work with Ghanshyam",
-        whatsappNumber: '[ADD WHATSAPP NUMBER]',
+        whatsappNumber: '+91 7984996167',
         whatsappMessage: "Hey Ghanshyam! I visited your portfolio and I'm interested in discussing a project with you.",
-        emailAddress: '[ADD PROFESSIONAL EMAIL]',
-        instagramUrl: '[ADD INSTAGRAM PROFILE URL]',
+        emailAddress: 'gbhalala28@gmail.com',
+        instagramUrl: 'https://www.instagram.com/hustlewithme_11?cnvx=eTNlcjQzdXUzYjY4',
         calendarBookingUrl: '[ADD APPOINTMENT SCHEDULE URL]',
         formEndpoint: '' // Optional: paste a Formspree / Web3Forms endpoint to send form inquiries silently to your inbox
       };
@@ -1361,92 +1506,8 @@
          RENDER BOOKING SECTION (REAL GOOGLE CALENDAR EMBED OR HONEST PLACEHOLDER)
          ====================================================================== */
       function renderBookingSection() {
-        const container = document.getElementById('booking-container');
-        const url = (siteConfig.calendarBookingUrl || '').trim();
-        const hasRealUrl = isConfigured(url) && /^https:\/\//i.test(url);
-
-        if (hasRealUrl) {
-          container.innerHTML = `
-            <div class="p-4 sm:p-5 border-b border-borderline flex flex-wrap items-center justify-between gap-3 bg-canvas/70">
-              <div class="flex items-center gap-2 text-xs font-medium text-ink">
-                <span class="w-2 h-2 rounded-full bg-accent"></span>
-                <span>Google Calendar Appointment Schedule</span>
-              </div>
-              <a
-                href="${escapeHtml(url)}"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-ink text-white text-xs font-medium hover:bg-accent transition-colors"
-              >
-                <span>Schedule Your Meeting</span>
-                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-              </a>
-            </div>
-            <div class="w-full bg-white">
-              <iframe
-                src="${escapeHtml(url)}"
-                title="Book a 30-minute meeting with Ghanshyam via Google Calendar"
-                class="w-full h-[540px] border-0"
-                loading="lazy"
-              ></iframe>
-            </div>
-          `;
-        } else {
-          container.innerHTML = `
-            <div class="p-7 sm:p-10 space-y-6">
-              <div class="flex items-center justify-between gap-4 pb-5 border-b border-borderline">
-                <div class="flex items-center gap-3">
-                  <span class="w-10 h-10 rounded-xl bg-accent-soft text-accent flex items-center justify-center">
-                    <i data-lucide="calendar" class="w-5 h-5"></i>
-                  </span>
-                  <div>
-                    <p class="font-display font-semibold text-base text-ink">Google Calendar Appointment Schedule</p>
-                    <p class="text-xs text-muted mt-0.5">30-Minute One-on-One Consultation</p>
-                  </div>
-                </div>
-                <span class="px-2.5 py-1 rounded-full bg-canvas border border-borderline text-[11px] font-medium text-muted">
-                  Ready to Connect
-                </span>
-              </div>
-
-              <div class="rounded-xl bg-canvas border border-borderline p-5 space-y-2.5">
-                <p class="text-xs font-semibold uppercase tracking-wider text-muted">Booking URL Placeholder</p>
-                <p class="font-mono text-xs sm:text-sm text-ink break-all bg-white px-3.5 py-2.5 rounded-lg border border-borderline">
-                  [ADD APPOINTMENT SCHEDULE URL]
-                </p>
-                <p class="text-xs text-muted leading-relaxed">
-                  Add your live Google Calendar Appointment Schedule URL in <code class="text-ink font-medium">SITE_CONFIG.calendarBookingUrl</code> (or via the button below) to display real available dates, time slots, and automatic booking confirmations synced directly with your Google Calendar.
-                </p>
-              </div>
-
-              <div class="flex flex-wrap items-center gap-3">
-                <button
-                  type="button"
-                  id="booking-connect-btn"
-                  class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-ink text-white text-sm font-medium hover:bg-accent transition-colors duration-200"
-                >
-                  <i data-lucide="calendar-plus" class="w-4 h-4"></i>
-                  <span>Schedule Your Meeting</span>
-                </button>
-                <a
-                  href="#contact"
-                  class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full bg-white border border-borderline text-sm font-medium text-ink hover:border-ink/40 transition-colors"
-                >
-                  <span>Or Send an Inquiry</span>
-                </a>
-              </div>
-            </div>
-          `;
-
-          const connectBtn = document.getElementById('booking-connect-btn');
-          if (connectBtn) {
-            connectBtn.addEventListener('click', () => {
-              openConfigModal('cfg-calendar');
-              showToast('Paste your Google Calendar Appointment Schedule URL to enable live booking.');
-            });
-          }
-        }
-
+        renderBookingCalendar();
+        renderTimeSlots();
         refreshIcons();
       }
 
@@ -1676,8 +1737,141 @@
       /* ======================================================================
          CONTACT FORM VALIDATION & SUBMISSION
          ====================================================================== */
-      function showFormFeedback(type, message) {
-        const box = document.getElementById('form-feedback');
+      /* ======================================================================
+         BOOKING CALENDAR & TIME SLOTS + FORM LOGIC
+         ====================================================================== */
+      const AVAILABLE_TIME_SLOTS = [
+        '09:00 AM', '09:30 AM',
+        '10:00 AM', '10:30 AM',
+        '11:00 AM', '11:30 AM',
+        '02:00 PM', '02:30 PM',
+        '03:00 PM', '03:30 PM'
+      ];
+
+      let bookingViewDate = new Date();
+      bookingViewDate.setDate(1);
+      let selectedBookingDate = new Date();
+      let selectedTimeSlot = '10:00 AM';
+
+      function formatBookingDate(dateObj) {
+        return dateObj.toLocaleDateString('en-US', {
+          weekday: 'short',
+          month: 'short',
+          day: 'numeric',
+          year: 'numeric'
+        });
+      }
+
+      function renderBookingCalendar() {
+        const monthLabel = document.getElementById('cal-month-label');
+        const grid = document.getElementById('cal-days-grid');
+        if (!monthLabel || !grid) return;
+
+        const year = bookingViewDate.getFullYear();
+        const month = bookingViewDate.getMonth();
+        monthLabel.textContent = bookingViewDate.toLocaleDateString('en-US', {
+          month: 'long',
+          year: 'numeric'
+        });
+
+        const firstDay = new Date(year, month, 1).getDay();
+        const daysInMonth = new Date(year, month + 1, 0).getDate();
+        const prevMonthDays = new Date(year, month, 0).getDate();
+
+        const cells = [];
+
+        // Previous month trailing days
+        for (let i = firstDay - 1; i >= 0; i--) {
+          const dayNum = prevMonthDays - i;
+          cells.push(`<span class="w-9 h-9 mx-auto flex items-center justify-center text-muted/40 select-none">${dayNum}</span>`);
+        }
+
+        // Current month days
+        for (let day = 1; day <= daysInMonth; day++) {
+          const isSelected =
+            selectedBookingDate.getFullYear() === year &&
+            selectedBookingDate.getMonth() === month &&
+            selectedBookingDate.getDate() === day;
+
+          const btnClass = isSelected
+            ? 'bg-blue-600 text-white font-semibold shadow-sm'
+            : 'text-ink hover:bg-blue-50 hover:text-blue-600 font-medium';
+
+          cells.push(
+            `<button type="button" data-cal-day="${day}" class="cal-day-btn w-9 h-9 mx-auto rounded-full flex items-center justify-center transition-colors ${btnClass}">${day}</button>`
+          );
+        }
+
+        // Next month leading days to fill 35 or 42 grid
+        const totalCells = cells.length <= 35 ? 35 : 42;
+        const remaining = totalCells - cells.length;
+        for (let nextDay = 1; nextDay <= remaining; nextDay++) {
+          cells.push(`<span class="w-9 h-9 mx-auto flex items-center justify-center text-muted/40 select-none">${nextDay}</span>`);
+        }
+
+        grid.innerHTML = cells.join('');
+      }
+
+      function renderTimeSlots() {
+        const container = document.getElementById('time-slots-grid');
+        if (!container) return;
+
+        container.innerHTML = AVAILABLE_TIME_SLOTS.map((slot) => {
+          const isSelected = slot === selectedTimeSlot;
+          const classes = isSelected
+            ? 'bg-[#0B2A6F] text-white border-[#0B2A6F] shadow-sm'
+            : 'bg-white text-ink border-borderline hover:border-blue-400';
+
+          return `<button type="button" data-time-slot="${slot}" class="time-slot-btn py-2 px-3 rounded-full border text-xs font-medium transition-colors ${classes}">${slot}</button>`;
+        }).join('');
+      }
+
+      function initBookingWidget() {
+        renderBookingCalendar();
+        renderTimeSlots();
+
+        const prevBtn = document.getElementById('cal-prev-btn');
+        const nextBtn = document.getElementById('cal-next-btn');
+        const daysGrid = document.getElementById('cal-days-grid');
+        const slotsGrid = document.getElementById('time-slots-grid');
+
+        if (prevBtn) {
+          prevBtn.addEventListener('click', () => {
+            bookingViewDate.setMonth(bookingViewDate.getMonth() - 1);
+            renderBookingCalendar();
+          });
+        }
+
+        if (nextBtn) {
+          nextBtn.addEventListener('click', () => {
+            bookingViewDate.setMonth(bookingViewDate.getMonth() + 1);
+            renderBookingCalendar();
+          });
+        }
+
+        if (daysGrid) {
+          daysGrid.addEventListener('click', (e) => {
+            const btn = e.target.closest('.cal-day-btn');
+            if (!btn) return;
+            const day = Number(btn.dataset.calDay);
+            selectedBookingDate = new Date(bookingViewDate.getFullYear(), bookingViewDate.getMonth(), day);
+            renderBookingCalendar();
+          });
+        }
+
+        if (slotsGrid) {
+          slotsGrid.addEventListener('click', (e) => {
+            const btn = e.target.closest('.time-slot-btn');
+            if (!btn) return;
+            selectedTimeSlot = btn.dataset.timeSlot;
+            renderTimeSlots();
+          });
+        }
+      }
+
+      function showBoxFeedback(boxId, type, message, isHtml = false) {
+        const box = document.getElementById(boxId);
+        if (!box) return;
         box.classList.remove('hidden', 'bg-accent-soft', 'text-accent', 'border', 'border-accent/25', 'bg-red-50', 'text-red-700', 'border-red-200', 'bg-amber-50', 'text-amber-900', 'border-amber-200');
 
         if (type === 'success') {
@@ -1687,7 +1881,120 @@
         } else {
           box.classList.add('bg-amber-50', 'text-amber-900', 'border', 'border-amber-200');
         }
-        box.textContent = message;
+        if (isHtml) {
+          box.innerHTML = message;
+        } else {
+          box.textContent = message;
+        }
+      }
+
+      function buildGoogleCalendarUrl(dateObj, timeLabel, name, email, phone, description) {
+        const [timePart, meridiem] = timeLabel.split(' ');
+        let [hours, minutes] = timePart.split(':').map(Number);
+        if (meridiem === 'PM' && hours !== 12) hours += 12;
+        if (meridiem === 'AM' && hours === 12) hours = 0;
+
+        const start = new Date(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate(), hours, minutes, 0);
+        const end = new Date(start.getTime() + 30 * 60 * 1000);
+        const toGCalIso = (d) => d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z');
+
+        const details = [
+          '1-on-1 Discovery Call with Ghanshyam',
+          'Name: ' + name,
+          'Email: ' + email,
+          'Phone: ' + phone,
+          description ? 'Project Details: ' + description : ''
+        ].filter(Boolean).join('\n');
+
+        const params = new URLSearchParams({
+          action: 'TEMPLATE',
+          text: '1-on-1 Meeting: ' + name + ' x Ghanshyam',
+          dates: toGCalIso(start) + '/' + toGCalIso(end),
+          details: details
+        });
+
+        if (isConfigured(siteConfig.emailAddress)) {
+          params.set('add', siteConfig.emailAddress.trim());
+        }
+
+        return 'https://calendar.google.com/calendar/render?' + params.toString();
+      }
+
+      async function handleBookingSubmit(e) {
+        e.preventDefault();
+        const name = document.getElementById('booking-name').value.trim();
+        const email = document.getElementById('booking-email').value.trim();
+        const phone = document.getElementById('booking-phone').value.trim();
+        const description = document.getElementById('booking-description').value.trim();
+        const submitBtn = document.getElementById('booking-submit-btn');
+
+        // Validate required fields
+        if (!name || !email || !phone) {
+          showBoxFeedback('booking-feedback', 'error', 'Please fill in all required fields (Your Name, Your Email, and Phone Number).');
+          return;
+        }
+
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailPattern.test(email)) {
+          showBoxFeedback('booking-feedback', 'error', 'Please enter a valid email address.');
+          document.getElementById('booking-email').focus();
+          return;
+        }
+
+        const formattedDate = formatBookingDate(selectedBookingDate);
+        const payload = {
+          fullName: name,
+          email: email,
+          phone: phone,
+          meetingDate: formattedDate,
+          meetingTime: selectedTimeSlot,
+          description: description || 'Not specified'
+        };
+
+        // Case 1: Form endpoint configured (e.g. Formspree / Web3Forms)
+        if (siteConfig.formEndpoint && /^https:\/\//i.test(siteConfig.formEndpoint.trim())) {
+          submitBtn.disabled = true;
+          try {
+            const res = await fetch(siteConfig.formEndpoint.trim(), {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+              body: JSON.stringify(payload)
+            });
+            if (!res.ok) throw new Error('Submission failed');
+            showBoxFeedback('booking-feedback', 'success', `Meeting requested for ${formattedDate} at ${selectedTimeSlot}. Ghanshyam will send your Google Meet link shortly.`);
+            document.getElementById('booking-form').reset();
+          } catch (err) {
+            showBoxFeedback('booking-feedback', 'error', 'Could not send your booking right now. Please try again or reach out directly via WhatsApp or Email.');
+          } finally {
+            submitBtn.disabled = false;
+          }
+          return;
+        }
+
+        // Case 2: Generate Google Calendar + WhatsApp confirmation actions
+        const gcalUrl = buildGoogleCalendarUrl(selectedBookingDate, selectedTimeSlot, name, email, phone, description);
+        const waDigits = isConfigured(siteConfig.whatsappNumber) ? sanitizePhone(siteConfig.whatsappNumber) : '';
+        const waText = [
+          'Hi Ghanshyam! I would like to confirm my 1-on-1 meeting:',
+          'Date: ' + formattedDate,
+          'Time: ' + selectedTimeSlot,
+          'Name: ' + name,
+          'Email: ' + email,
+          'Phone: ' + phone,
+          description ? 'Project Details: ' + description : ''
+        ].filter(Boolean).join('\n');
+        const waUrl = waDigits ? ('https://wa.me/' + waDigits + '?text=' + encodeURIComponent(waText)) : '';
+
+        const actionsHtml = `
+          <div class="space-y-2">
+            <p class="font-medium">Slot selected: <strong>${escapeHtml(formattedDate)}</strong> at <strong>${escapeHtml(selectedTimeSlot)}</strong>.</p>
+            <div class="flex flex-wrap gap-2 pt-1">
+              <a href="${escapeHtml(gcalUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#071A3E] text-white text-xs font-medium hover:bg-[#0B2A6F] transition-colors">Add to Google Calendar &amp; Meet</a>
+              ${waUrl ? `<a href="${escapeHtml(waUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-700 text-white text-xs font-medium hover:bg-emerald-800 transition-colors">Send via WhatsApp</a>` : ''}
+            </div>
+          </div>
+        `;
+        showBoxFeedback('booking-feedback', 'success', actionsHtml, true);
       }
 
       async function handleInquirySubmit(e) {
@@ -1701,13 +2008,13 @@
 
         // Validate required fields
         if (!name || !email || !service || !description) {
-          showFormFeedback('error', 'Please fill in all required fields (Full Name, Email Address, Service Required, and Project Description).');
+          showBoxFeedback('form-feedback', 'error', 'Please fill in all required fields (Full Name, Email Address, Service Required, and Project Description).');
           return;
         }
 
         const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
         if (!emailPattern.test(email)) {
-          showFormFeedback('error', 'Please enter a valid email address.');
+          showBoxFeedback('form-feedback', 'error', 'Please enter a valid email address.');
           document.getElementById('field-email').focus();
           return;
         }
@@ -1730,10 +2037,10 @@
               body: JSON.stringify(payload)
             });
             if (!res.ok) throw new Error('Submission failed');
-            showFormFeedback('success', 'Thank you, ' + name + '. Your project inquiry has been sent — Ghanshyam will respond shortly.');
+            showBoxFeedback('form-feedback', 'success', 'Thank you, ' + name + '. Your project inquiry has been sent — Ghanshyam will respond shortly.');
             document.getElementById('inquiry-form').reset();
           } catch (err) {
-            showFormFeedback('error', 'Could not send your inquiry right now. Please try again or reach out directly via email or WhatsApp.');
+            showBoxFeedback('form-feedback', 'error', 'Could not send your inquiry right now. Please try again or reach out directly via email or WhatsApp.');
           } finally {
             submitBtn.disabled = false;
           }
@@ -1759,13 +2066,13 @@
             + '?subject=' + encodeURIComponent(subject)
             + '&body=' + encodeURIComponent(body);
 
-          showFormFeedback('success', 'Your email app has been opened with your inquiry details ready to send to ' + siteConfig.emailAddress.trim() + '.');
+          showBoxFeedback('form-feedback', 'success', 'Your email app has been opened with your inquiry details ready to send to ' + siteConfig.emailAddress.trim() + '.');
           document.getElementById('inquiry-form').reset();
           return;
         }
 
         // Case 3: Email still placeholder -> honest notice without faking delivery
-        showFormFeedback('info', 'Inquiry validated! Add your professional email or form endpoint in Site Configuration to deliver inquiries directly to your inbox.');
+        showBoxFeedback('form-feedback', 'info', 'Inquiry validated! Add your professional email or form endpoint in Site Configuration to deliver inquiries directly to your inbox.');
         openConfigModal('cfg-email');
       }
 
@@ -2024,6 +2331,8 @@
         });
 
         // Contact form submission
+        initBookingWidget();
+        document.getElementById('booking-form').addEventListener('submit', handleBookingSubmit);
         document.getElementById('inquiry-form').addEventListener('submit', handleInquirySubmit);
 
         // Escape key closes open modals
